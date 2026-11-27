@@ -1,5 +1,7 @@
 # Nguyễn Tiến Hoan — Dữ liệu và tích hợp
 
+Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
+
 **Hoan bàn giao dữ liệu và cách tái tạo kết quả** để cả nhóm truy được từ mỗi bảng kết quả về đúng phản hồi khảo sát và cách tạo nhãn. Phụ trách `src/data/`, `data/`, `configs/`, phần hướng dẫn chạy và bản báo cáo tổng hợp. [Quy ước chung](../AGENTS.md) · [Từ điển 40 cột](tu-dien-du-lieu.md)
 
 | Tuần | Công việc theo thứ tự | Đầu ra và người nhận | Tự nghiệm thu |

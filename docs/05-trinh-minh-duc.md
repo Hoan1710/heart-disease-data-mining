@@ -1,5 +1,7 @@
 # Trịnh Minh Đức — SHAP và dashboard
 
+Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
+
 **Kết quả cần giao** là dashboard tiếng Việt chạy cục bộ, cho phép người xem lần theo một kết quả từ bảng khảo sát đến luật/cụm, rồi thử giải thích điểm của một hồ sơ. Phụ trách `src/explain/`, `outputs/explain/`, `app/` và `reports/sections/dashboard.md`. [Danh sách tệp đầu vào và người phụ trách](../AGENTS.md)
 
 | Tuần | Công việc theo thứ tự | Đầu ra và người nhận | Tự nghiệm thu |

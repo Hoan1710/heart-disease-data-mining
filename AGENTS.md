@@ -1,6 +1,6 @@
 # Hướng dẫn dự án phân tích bệnh tim
 
-Nhóm thực hiện đề tài **“Khai phá dữ liệu và ứng dụng học máy trong phân tích các yếu tố nguy cơ và dự đoán bệnh tim”** cho môn Khai phá và phân tích dữ liệu.
+Nhóm thực hiện đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”** cho môn Khai phá và phân tích dữ liệu.
 
 Nhóm dùng BRFSS 2022 để trả lời ba câu hỏi. Những đặc điểm nào liên quan đến tiền sử bệnh tim trong mẫu khảo sát? Những tổ hợp đặc điểm và nhóm hồ sơ nào xuất hiện trong dữ liệu? Từ tám thông tin dễ cung cấp, mô hình phân biệt người tự báo cáo có tiền sử bệnh tim tốt đến đâu?
 

@@ -1,5 +1,7 @@
 # Đỗ Duy Hưng — Huấn luyện và đánh giá mô hình
 
+Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
+
 **Kết quả cần giao** là một pipeline nhận tám trường khảo sát thô và trả về điểm cho lớp có tiền sử bệnh tim. Nhận tập chia cùng hợp đồng dữ liệu từ Hoan. Phụ trách `src/modeling/`, `outputs/modeling/` và `reports/sections/modeling.md`. [Quy ước chung và tám đầu vào](../AGENTS.md)
 
 | Tuần | Công việc theo thứ tự | Đầu ra và người nhận | Tự nghiệm thu |

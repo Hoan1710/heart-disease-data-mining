@@ -1,5 +1,7 @@
 # Nguyễn Tiến Hưởng — EDA và kiểm định thống kê
 
+Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
+
 **Phần thống kê trả lời hai câu hỏi** “chênh lệch lớn bao nhiêu” và “sau khi xét tuổi, giới thì liên hệ còn như thế nào”. Nhận bảng khảo sát và tập chia từ Hoan. Phụ trách `src/analysis/`, `outputs/analysis/` và `reports/sections/statistics.md`. [Quy ước chung](../AGENTS.md)
 
 | Tuần | Công việc theo thứ tự | Đầu ra và người nhận | Tự nghiệm thu |

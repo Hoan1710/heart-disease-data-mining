@@ -1,5 +1,7 @@
 # Lê Đức Anh — Luật kết hợp và phân cụm
 
+Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
+
 **Đức Anh bàn giao hai bảng.** Bảng thứ nhất cho thấy các tổ hợp đặc điểm đi cùng tiền sử bệnh tim. Bảng thứ hai mô tả các hồ sơ sức khỏe thường gặp. Dùng train và validation của Hoan với tỷ lệ lớp tự nhiên. Phụ trách `src/mining/`, `outputs/mining/` và `reports/sections/mining.md`. [Quy ước chung](../AGENTS.md)
 
 | Tuần | Công việc theo thứ tự | Đầu ra và người nhận | Tự nghiệm thu |
