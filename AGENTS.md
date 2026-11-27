@@ -6,12 +6,12 @@ Nhóm dùng BRFSS 2022 để trả lời ba câu hỏi. Những đặc điểm n
 
 ## 1. Thống nhất đầu vào và nhãn trước khi phân tích
 
-Mỗi dòng là một phản hồi khảo sát. Hai CSV hiện nằm ngay ở gốc dự án và có cùng 40 cột. Đối chiếu từng giá trị theo thứ tự dòng cho thấy bản `no_nans` trùng với phần đủ cả 40 trường của bản `with_nans`. Nối hai tệp sẽ đếm lặp 246.022 phản hồi. Chỉ lấy bản đầy đủ sẽ bỏ 44,73% số phản hồi ban đầu. [Bộ dữ liệu Kaggle](https://www.kaggle.com/datasets/kamilpytlak/personal-key-indicators-of-heart-disease/data) · [Thiết kế khảo sát, codebook và tài liệu CDC 2022](https://www.cdc.gov/brfss/annual_data/annual_2022.html)
+Mỗi dòng là một phản hồi khảo sát. Hai CSV nguồn nằm trong `data/raw/` và có cùng 40 cột. Đối chiếu từng giá trị theo thứ tự dòng cho thấy bản `no_nans` trùng với phần đủ cả 40 trường của bản `with_nans`. Nối hai tệp sẽ đếm lặp 246.022 phản hồi. Chỉ lấy bản đầy đủ sẽ bỏ 44,73% số phản hồi ban đầu. [Bộ dữ liệu Kaggle](https://www.kaggle.com/datasets/kamilpytlak/personal-key-indicators-of-heart-disease/data) · [Thiết kế khảo sát, codebook và tài liệu CDC 2022](https://www.cdc.gov/brfss/annual_data/annual_2022.html)
 
 | Tệp | Phản hồi | Nhãn 1 | Nhãn 0 | Nhãn chưa xác định | Vai trò |
 |---|---:|---:|---:|---:|---|
-| `heart_2022_with_nans.csv` | 445.132 | 39.751 | 400.360 | 5.021 | Nguồn chính cho cả nhóm |
-| `heart_2022_no_nans.csv` | 246.022 | 21.616 | 224.406 | 0 | Đối chiếu độ nhạy khi chỉ giữ phản hồi đầy đủ |
+| `data/raw/heart_2022_with_nans.csv` | 445.132 | 39.751 | 400.360 | 5.021 | Nguồn chính cho cả nhóm |
+| `data/raw/heart_2022_no_nans.csv` | 246.022 | 21.616 | 224.406 | 0 | Đối chiếu độ nhạy khi chỉ giữ phản hồi đầy đủ |
 
 Nhóm dùng **`heart_history`** làm nhãn. Hai câu hỏi thành phần là đã từng được thông báo bị nhồi máu cơ tim (`HadHeartAttack`) và đau thắt ngực hoặc bệnh mạch vành (`HadAngina`). Áp dụng quy tắc của biến dẫn xuất `_MICHD` trong BRFSS. [CDC, mục Chronic Health Conditions](https://www.cdc.gov/brfss/annual_data/2022/pdf/2022-calculated-variables-version4-508.pdf)
 
@@ -84,11 +84,12 @@ Tuần 1 bắt đầu từ buổi khởi động của nhóm. Các mốc dưới
 heart-disease-data-mining/
 ├── AGENTS.md
 ├── README.md                       # Hoan cập nhật cách chạy khi có mã thực nghiệm
-├── heart_2022_with_nans.csv         # CSV đã tải, dùng chính
-├── heart_2022_no_nans.csv           # CSV đã tải, đối chiếu
 ├── docs/                           # Năm kế hoạch cá nhân và từ điển 40 cột
 ├── configs/                        # Quy ước dữ liệu và tập biến chung
 ├── data/
+│   ├── raw/                        # Hai CSV nguồn Kaggle
+│   │   ├── heart_2022_with_nans.csv # Nguồn chính
+│   │   └── heart_2022_no_nans.csv   # Đối chiếu
 │   ├── processed/                  # Bảng khảo sát có ID và nhãn, trước khi fit
 │   └── splits/                     # Ánh xạ row_id sang train, validation, test
 ├── src/

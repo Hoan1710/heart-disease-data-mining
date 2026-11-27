@@ -2,7 +2,7 @@
 
 Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
 
-Tên cột và thứ tự dưới đây khớp với hai CSV trong dự án. Cột **Số thiếu** đếm ô trống trên toàn bộ 445.132 phản hồi của `heart_2022_with_nans.csv`, trước khi lọc theo nhãn. Bản `no_nans` có 246.022 dòng đầy đủ. Đơn vị và mốc thời gian giúp chọn đúng cách nhóm dữ liệu và viết câu hỏi trên dashboard. [Bộ dữ liệu Kaggle](https://www.kaggle.com/datasets/kamilpytlak/personal-key-indicators-of-heart-disease/data) · [Bảng hỏi CDC 2022](https://www.cdc.gov/brfss/questionnaires/pdf-ques/2022-brfss-questionnaire-508.pdf) · [Tài liệu biến dẫn xuất CDC](https://www.cdc.gov/brfss/annual_data/2022/pdf/2022-calculated-variables-version4-508.pdf)
+Tên cột và thứ tự dưới đây khớp với hai CSV trong dự án. Cột **Số thiếu** đếm ô trống trên toàn bộ 445.132 phản hồi của `data/raw/heart_2022_with_nans.csv`, trước khi lọc theo nhãn. Bản `no_nans` có 246.022 dòng đầy đủ. Đơn vị và mốc thời gian giúp chọn đúng cách nhóm dữ liệu và viết câu hỏi trên dashboard. [Bộ dữ liệu Kaggle](https://www.kaggle.com/datasets/kamilpytlak/personal-key-indicators-of-heart-disease/data) · [Bảng hỏi CDC 2022](https://www.cdc.gov/brfss/questionnaires/pdf-ques/2022-brfss-questionnaire-508.pdf) · [Tài liệu biến dẫn xuất CDC](https://www.cdc.gov/brfss/annual_data/2022/pdf/2022-calculated-variables-version4-508.pdf)
 
 | STT | Tên cột | Kiểu phân tích | Ý nghĩa và lưu ý | Số thiếu |
 |---:|---|---|---|---:|

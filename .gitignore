@@ -1,6 +1,6 @@
-# Hai CSV nguồn Kaggle lưu ở gốc dự án
-/heart_2022_with_nans.csv
-/heart_2022_no_nans.csv
+# Hai CSV nguồn Kaggle trong data/raw/
+/data/raw/heart_2022_with_nans.csv
+/data/raw/heart_2022_no_nans.csv
 
 # Bảng theo từng phản hồi và tập chia tái tạo từ nguồn
 /data/processed/*
