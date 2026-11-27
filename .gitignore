@@ -1,0 +1,16 @@
+# Hai CSV nguồn Kaggle lưu ở gốc dự án
+/heart_2022_with_nans.csv
+/heart_2022_no_nans.csv
+
+# Bảng theo từng phản hồi và tập chia tái tạo từ nguồn
+/data/processed/*
+!/data/processed/.gitkeep
+/data/splits/*
+!/data/splits/.gitkeep
+
+# Pipeline nhị phân huấn luyện trên máy của nhóm
+/outputs/modeling/*.joblib
+
+# Môi trường Python cục bộ
+/.venv/
+__pycache__/
