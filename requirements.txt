@@ -1,0 +1,5 @@
+# Dependencies verified for data preparation on Python 3.13.7.
+pandas==2.3.3
+numpy==2.3.3
+scikit-learn==1.8.0
+pyarrow==22.0.0

@@ -1,0 +1,7 @@
+column,n_observed,domain_rule,n_outside_domain,iqr_lower,iqr_upper,n_outside_iqr,action
+PhysicalHealthDays,434205,"integer in [0, 30]",0,-4.5,7.5,72269,"retain source values, review flags before modeling"
+MentalHealthDays,436065,"integer in [0, 30]",0,-7.5,12.5,60389,"retain source values, review flags before modeling"
+SleepHours,439679,"integer in [1, 24]",0,3.0,11.0,7260,"retain source values, review flags before modeling"
+HeightInMeters,416480,finite and > 0,0,1.4049999999999998,2.0050000000000003,1556,"retain source values, review flags before modeling"
+WeightInKilograms,403054,finite and > 0,0,27.225000000000016,136.065,9643,"retain source values, review flags before modeling"
+BMI,396326,finite and > 0,0,12.699999999999998,43.18,12339,"retain source values, review flags before modeling"

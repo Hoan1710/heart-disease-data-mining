@@ -5,6 +5,12 @@
 # Bảng theo từng phản hồi và tập chia tái tạo từ nguồn
 /data/processed/*
 !/data/processed/.gitkeep
+!/data/processed/quality_summary.csv
+!/data/processed/category_counts.csv
+!/data/processed/numeric_checks.csv
+!/data/processed/complete_case_comparison.csv
+!/data/processed/sample_flow.csv
+!/data/processed/split_summary.csv
 /data/splits/*
 !/data/splits/.gitkeep
 

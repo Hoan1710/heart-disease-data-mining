@@ -1,0 +1,10 @@
+{
+  "AgeCategory": "Age 80 or older",
+  "Sex": "Female",
+  "BMI": 26.57,
+  "SmokerStatus": "Never smoked",
+  "PhysicalActivities": "No",
+  "SleepHours": 6.0,
+  "HadDiabetes": "No",
+  "AlcoholDrinkers": "No"
+}

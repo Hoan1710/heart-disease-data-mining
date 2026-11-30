@@ -1,0 +1,183 @@
+column,value,is_missing,n,proportion
+State,Washington,False,26152,0.05875111202969007
+State,New York,False,17800,0.03998813834997259
+State,Minnesota,False,16821,0.0377887907407241
+State,Ohio,False,16487,0.03703845151550551
+State,Maryland,False,16418,0.03688344131628371
+State,Texas,False,14245,0.03200174330311009
+State,Florida,False,13393,0.03008770432141477
+State,Wisconsin,False,11276,0.025331811687319718
+State,Kansas,False,11247,0.025266662473154032
+State,Massachusetts,False,11029,0.024776920104598185
+State,California,False,10952,0.024603937708365158
+State,Maine,False,10646,0.023916501172685855
+State,Indiana,False,10466,0.023512126739933324
+State,Virginia,False,10417,0.02340204703323958
+State,Arizona,False,10185,0.02288085331991409
+State,Michigan,False,10058,0.022595544692360917
+State,South Carolina,False,10037,0.022548367675206456
+State,Utah,False,9826,0.022074350979035432
+State,Connecticut,False,9784,0.021979996944726507
+State,Colorado,False,9365,0.02103870312626367
+State,Georgia,False,9236,0.02074890144945769
+State,Iowa,False,8949,0.02010414888168004
+State,Vermont,False,8811,0.019794128483236435
+State,New Jersey,False,8209,0.018441720658141855
+State,Hawaii,False,7747,0.01740382628074369
+State,Nebraska,False,7473,0.01678827853310928
+State,Missouri,False,7438,0.016709650171185177
+State,South Dakota,False,7424,0.016678198826415535
+State,Montana,False,7048,0.015833505566888024
+State,New Hampshire,False,6757,0.015179766900604765
+State,Idaho,False,6280,0.014108174653810555
+State,Rhode Island,False,5893,0.013238769623392611
+State,Alaska,False,5865,0.01317586693385333
+State,Oklahoma,False,5775,0.012973679717477062
+State,Oregon,False,5756,0.012930995749575408
+State,Louisiana,False,5629,0.012645687122022232
+State,Puerto Rico,False,5509,0.012376104166853877
+State,Arkansas,False,5309,0.011926799241573286
+State,Tennessee,False,5266,0.011830198682637958
+State,West Virginia,False,4981,0.011189939164113117
+State,New Mexico,False,4758,0.010688964172425259
+State,Pennsylvania,False,4582,0.010293575838178338
+State,Alabama,False,4506,0.010122839966571713
+State,North Carolina,False,4505,0.01012059344194531
+State,Mississippi,False,4239,0.009523017891322125
+State,North Dakota,False,4153,0.00932981677345147
+State,Wyoming,False,4142,0.009305105002561037
+State,Illinois,False,4056,0.009111903884690385
+State,Kentucky,False,4023,0.009037768572019086
+State,Delaware,False,3987,0.00895689368546858
+State,District of Columbia,False,3237,0.007272000215666364
+State,Nevada,False,3188,0.00716192050897262
+State,Guam,False,2266,0.005090624803429095
+State,Virgin Islands,False,1531,0.0034394292030229235
+Sex,Female,False,235893,0.5299394336960722
+Sex,Male,False,209239,0.47006056630392784
+GeneralHealth,Very good,False,148444,0.3334831016417602
+GeneralHealth,Good,False,143598,0.3225964433022115
+GeneralHealth,Excellent,False,71878,0.16147569709659157
+GeneralHealth,Fair,False,60273,0.1354047788071853
+GeneralHealth,Poor,False,19741,0.044348642649820726
+GeneralHealth,,True,1198,0.0026913365024307397
+LastCheckupTime,Within past year (anytime less than 12 months ago),False,350944,0.7884043384883586
+LastCheckupTime,Within past 2 years (1 year but less than 2 years ago),False,41919,0.09417206581418545
+LastCheckupTime,Within past 5 years (2 years but less than 5 years ago),False,24882,0.055898025754158316
+LastCheckupTime,5 or more years ago,False,19079,0.042861443347141974
+LastCheckupTime,,True,8308,0.018664126596155746
+PhysicalActivities,Yes,False,337559,0.758334606363955
+PhysicalActivities,No,False,106480,0.2392099422193866
+PhysicalActivities,,True,1093,0.0024554514166584295
+RemovedTeeth,None of them,False,233455,0.5244624066569018
+RemovedTeeth,1 to 5,False,129294,0.2904621550461436
+RemovedTeeth,"6 or more, but not all",False,45570,0.10237412722518265
+RemovedTeeth,All,False,25453,0.0571807913158344
+RemovedTeeth,,True,11360,0.025520519755937564
+HadHeartAttack,No,False,416959,0.9367086617003496
+HadHeartAttack,Yes,False,25108,0.05640574031972539
+HadHeartAttack,,True,3065,0.006885597979925056
+HadAngina,No,False,414176,0.9304565836650701
+HadAngina,Yes,False,26551,0.05964747535562485
+HadAngina,,True,4405,0.009895940979305014
+HadStroke,No,False,424336,0.9532812738693242
+HadStroke,Yes,False,19239,0.04322088728736644
+HadStroke,,True,1557,0.0034978388433094003
+HadAsthma,No,False,376665,0.8461871984040689
+HadAsthma,Yes,False,66694,0.14982971343331866
+HadAsthma,,True,1773,0.003983088162612438
+HadSkinCancer,No,False,406504,0.9132212467313067
+HadSkinCancer,Yes,False,35485,0.07971792636790885
+HadSkinCancer,,True,3143,0.007060826900784486
+HadCOPD,No,False,407257,0.9149128797749881
+HadCOPD,Yes,False,35656,0.08010208207902375
+HadCOPD,,True,2219,0.004985038145988156
+HadDepressiveDisorder,No,False,350910,0.7883279566510608
+HadDepressiveDisorder,Yes,False,91410,0.20535481609949408
+HadDepressiveDisorder,,True,2812,0.006317227249445109
+HadKidneyDisease,No,False,422891,0.9500350457841719
+HadKidneyDisease,Yes,False,20315,0.045638147785376025
+HadKidneyDisease,,True,1926,0.0043268064304520905
+HadArthritis,No,False,291351,0.6545271964271272
+HadArthritis,Yes,False,151148,0.3395577042315538
+HadArthritis,,True,2633,0.005915099341318979
+HadDiabetes,No,False,368722,0.8283430532965502
+HadDiabetes,Yes,False,61158,0.1373929531015519
+HadDiabetes,"No, pre-diabetes or borderline diabetes",False,10329,0.023204352866116117
+HadDiabetes,"Yes, but only during pregnancy (female)",False,3836,0.008617668466881733
+HadDiabetes,,True,1087,0.002441972268900012
+DeafOrHardOfHearing,No,False,385539,0.8661228579387688
+DeafOrHardOfHearing,Yes,False,38946,0.08749314809988946
+DeafOrHardOfHearing,,True,20647,0.0463839939613418
+BlindOrVisionDifficulty,No,False,399910,0.8984076633448056
+BlindOrVisionDifficulty,Yes,False,23658,0.0531482796114411
+BlindOrVisionDifficulty,,True,21564,0.04844405704375331
+DifficultyConcentrating,No,False,370792,0.8329933592732044
+DifficultyConcentrating,Yes,False,50100,0.11255088378278803
+DifficultyConcentrating,,True,24240,0.05445575694400762
+DifficultyWalking,No,False,353039,0.7931108075806726
+DifficultyWalking,Yes,False,68081,0.15294564309013955
+DifficultyWalking,,True,24012,0.05394354932918775
+DifficultyDressingBathing,No,False,404404,0.9085035450158605
+DifficultyDressingBathing,,True,23915,0.05372563644042666
+DifficultyDressingBathing,Yes,False,16813,0.03777081854371288
+DifficultyErrands,No,False,387029,0.8694701796321092
+DifficultyErrands,Yes,False,32447,0.07289298455289667
+DifficultyErrands,,True,25656,0.0576368358149942
+SmokerStatus,Never smoked,False,245955,0.5525439644869387
+SmokerStatus,Former smoker,False,113774,0.25559609284436974
+SmokerStatus,Current smoker - now smokes every day,False,36003,0.08088162612438557
+SmokerStatus,,True,35462,0.07966625630150158
+SmokerStatus,Current smoker - now smokes some days,False,13938,0.03131206024280438
+ECigaretteUsage,Never used e-cigarettes in my entire life,False,311988,0.700888725142205
+ECigaretteUsage,Not at all (right now),False,75368,0.16931606804273788
+ECigaretteUsage,,True,35660,0.08011106817752936
+ECigaretteUsage,Use them some days,False,11734,0.02636071996621227
+ECigaretteUsage,Use them every day,False,10382,0.023323418671315474
+ChestScan,No,False,223221,0.501471473630294
+ChestScan,Yes,False,165865,0.37261980715832604
+ChestScan,,True,56046,0.12590871921138
+RaceEthnicityCategory,"White only, Non-Hispanic",False,320421,0.7198336673166611
+RaceEthnicityCategory,Hispanic,False,42917,0.09641409739133561
+RaceEthnicityCategory,"Black only, Non-Hispanic",False,35446,0.07963031190747913
+RaceEthnicityCategory,"Other race only, Non-Hispanic",False,22713,0.051025313839490306
+RaceEthnicityCategory,,True,14057,0.03157939667334633
+RaceEthnicityCategory,"Multiracial, Non-Hispanic",False,9578,0.0215172128716875
+AgeCategory,Age 65 to 69,False,47099,0.10580906337895277
+AgeCategory,Age 60 to 64,False,44511,0.09999505764582191
+AgeCategory,Age 70 to 74,False,43472,0.09766091855898924
+AgeCategory,Age 55 to 59,False,36821,0.0827192832687832
+AgeCategory,Age 80 or older,False,36251,0.0814387642317335
+AgeCategory,Age 50 to 54,False,33644,0.07558207453070101
+AgeCategory,Age 75 to 79,False,32518,0.07305248780137127
+AgeCategory,Age 40 to 44,False,29942,0.06726544036375727
+AgeCategory,Age 45 to 49,False,28531,0.0640955941159027
+AgeCategory,Age 35 to 39,False,28526,0.06408436149277068
+AgeCategory,Age 18 to 24,False,26941,0.060523619959922004
+AgeCategory,Age 30 to 34,False,25807,0.05797606103358105
+AgeCategory,Age 25 to 29,False,21990,0.04940107653460097
+AgeCategory,,True,9079,0.020396197083112425
+AlcoholDrinkers,Yes,False,210891,0.4737718249867455
+AlcoholDrinkers,No,False,187667,0.4215985370631633
+AlcoholDrinkers,,True,46574,0.10462963795009121
+HIVTesting,No,False,249919,0.561449188106
+HIVTesting,Yes,False,129086,0.2899948779238518
+HIVTesting,,True,66127,0.14855593397014819
+FluVaxLast12,Yes,False,209256,0.47009875722257666
+FluVaxLast12,No,False,188755,0.4240427558566897
+FluVaxLast12,,True,47121,0.10585848692073363
+PneumoVaxEver,No,False,215604,0.4843596955509826
+PneumoVaxEver,Yes,False,152488,0.34256804723093376
+PneumoVaxEver,,True,77040,0.1730722572180836
+TetanusLast10Tdap,"No, did not receive any tetanus shot in the past 10 years",False,121493,0.27293701643557416
+TetanusLast10Tdap,"Yes, received tetanus shot but not sure what type",False,113725,0.255486013137676
+TetanusLast10Tdap,"Yes, received Tdap",False,99943,0.2245244107365905
+TetanusLast10Tdap,,True,82516,0.1853742260722662
+TetanusLast10Tdap,"Yes, received tetanus shot, but not Tdap",False,27455,0.06167833361789312
+HighRiskLastYear,No,False,377324,0.8476676581328685
+HighRiskLastYear,,True,50623,0.11372581616239677
+HighRiskLastYear,Yes,False,17185,0.03860652570473477
+CovidPos,No,False,270055,0.6066852079832499
+CovidPos,Yes,False,110877,0.2490879110016804
+CovidPos,,True,50764,0.11404257613471959
+CovidPos,Tested positive using home test without a health professional,False,13436,0.030184304880350097

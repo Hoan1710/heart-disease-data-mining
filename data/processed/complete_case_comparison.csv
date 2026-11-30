@@ -1,0 +1,37 @@
+is_complete_case,column,value,is_missing,n,denominator,proportion,population
+False,heart_history,0,False,175954,199110,0.8837024760182813,all source records
+False,heart_history,1,False,18135,199110,0.09108030736778665,all source records
+False,heart_history,,True,5021,199110,0.025217216613931996,all source records
+False,AgeCategory,Age 65 to 69,False,18542,199110,0.09312440359600221,all source records
+False,AgeCategory,Age 80 or older,False,18435,199110,0.09258701220430918,all source records
+False,AgeCategory,Age 60 to 64,False,17791,199110,0.08935261915524083,all source records
+False,AgeCategory,Age 70 to 74,False,17733,199110,0.08906132288684647,all source records
+False,AgeCategory,Age 55 to 59,False,14597,199110,0.073311234995731,all source records
+False,AgeCategory,Age 75 to 79,False,14382,199110,0.07223142986288986,all source records
+False,AgeCategory,Age 18 to 24,False,13819,199110,0.06940384711968259,all source records
+False,AgeCategory,Age 50 to 54,False,13731,199110,0.06896188036763598,all source records
+False,AgeCategory,Age 40 to 44,False,12969,199110,0.06513485008286876,all source records
+False,AgeCategory,Age 35 to 39,False,12912,199110,0.06484857616392949,all source records
+False,AgeCategory,Age 30 to 34,False,12461,199110,0.06258349655969063,all source records
+False,AgeCategory,Age 45 to 49,False,11778,199110,0.05915323188187434,all source records
+False,AgeCategory,Age 25 to 29,False,10881,199110,0.05464818442067199,all source records
+False,AgeCategory,,True,9079,199110,0.04559791070262669,all source records
+False,Sex,Female,False,108082,199110,0.5428255738034252,all source records
+False,Sex,Male,False,91028,199110,0.4571744261965748,all source records
+True,heart_history,0,False,224406,246022,0.9121379388835145,all source records
+True,heart_history,1,False,21616,246022,0.08786206111648552,all source records
+True,AgeCategory,Age 65 to 69,False,28557,246022,0.11607498516392843,all source records
+True,AgeCategory,Age 60 to 64,False,26720,246022,0.10860817325279853,all source records
+True,AgeCategory,Age 70 to 74,False,25739,246022,0.10462072497581518,all source records
+True,AgeCategory,Age 55 to 59,False,22224,246022,0.09033338481924381,all source records
+True,AgeCategory,Age 50 to 54,False,19913,246022,0.0809399159424767,all source records
+True,AgeCategory,Age 75 to 79,False,18136,246022,0.07371698465990846,all source records
+True,AgeCategory,Age 80 or older,False,17816,246022,0.07241628797424621,all source records
+True,AgeCategory,Age 40 to 44,False,16973,246022,0.0689897651429547,all source records
+True,AgeCategory,Age 45 to 49,False,16753,246022,0.06809553617156189,all source records
+True,AgeCategory,Age 35 to 39,False,15614,246022,0.0634658689060328,all source records
+True,AgeCategory,Age 30 to 34,False,13346,246022,0.05424718114640154,all source records
+True,AgeCategory,Age 18 to 24,False,13122,246022,0.05333669346643796,all source records
+True,AgeCategory,Age 25 to 29,False,11109,246022,0.04515449837819382,all source records
+True,Sex,Female,False,127811,246022,0.5195104502849339,all source records
+True,Sex,Male,False,118211,246022,0.48048954971506613,all source records

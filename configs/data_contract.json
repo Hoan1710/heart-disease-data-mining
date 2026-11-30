@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "sources": [
+    {
+      "path": "data/raw/heart_2022_with_nans.csv",
+      "sha256": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+      "size_bytes": 139870876
+    },
+    {
+      "path": "data/raw/heart_2022_no_nans.csv",
+      "sha256": "f5eddf47d85170f2f7bc3ba523c275d705ddf22518f95d50aa33ddcfd786a94f",
+      "size_bytes": 81984258
+    }
+  ],
+  "counts": {
+    "n_raw": 445132,
+    "n_complete_case": 246022,
+    "n_incomplete_case": 199110,
+    "n_positive": 39751,
+    "n_negative": 400360,
+    "n_unknown_label": 5021,
+    "n_labeled": 440111,
+    "n_complete_case_positive": 21616,
+    "n_duplicate_excess": 157,
+    "n_records_in_duplicate_groups": 302,
+    "n_distinct_duplicate_groups": 145
+  },
+  "original_columns": [
+    "State",
+    "Sex",
+    "GeneralHealth",
+    "PhysicalHealthDays",
+    "MentalHealthDays",
+    "LastCheckupTime",
+    "PhysicalActivities",
+    "SleepHours",
+    "RemovedTeeth",
+    "HadHeartAttack",
+    "HadAngina",
+    "HadStroke",
+    "HadAsthma",
+    "HadSkinCancer",
+    "HadCOPD",
+    "HadDepressiveDisorder",
+    "HadKidneyDisease",
+    "HadArthritis",
+    "HadDiabetes",
+    "DeafOrHardOfHearing",
+    "BlindOrVisionDifficulty",
+    "DifficultyConcentrating",
+    "DifficultyWalking",
+    "DifficultyDressingBathing",
+    "DifficultyErrands",
+    "SmokerStatus",
+    "ECigaretteUsage",
+    "ChestScan",
+    "RaceEthnicityCategory",
+    "AgeCategory",
+    "HeightInMeters",
+    "WeightInKilograms",
+    "BMI",
+    "AlcoholDrinkers",
+    "HIVTesting",
+    "FluVaxLast12",
+    "PneumoVaxEver",
+    "TetanusLast10Tdap",
+    "HighRiskLastYear",
+    "CovidPos"
+  ],
+  "numeric_columns": [
+    "PhysicalHealthDays",
+    "MentalHealthDays",
+    "SleepHours",
+    "HeightInMeters",
+    "WeightInKilograms",
+    "BMI"
+  ],
+  "features": [
+    "AgeCategory",
+    "Sex",
+    "BMI",
+    "SmokerStatus",
+    "PhysicalActivities",
+    "SleepHours",
+    "HadDiabetes",
+    "AlcoholDrinkers"
+  ],
+  "excluded_from_features": [
+    "HadHeartAttack",
+    "HadAngina",
+    "heart_history",
+    "row_id",
+    "is_complete_case",
+    "split"
+  ],
+  "target": {
+    "name": "heart_history",
+    "positive_class": 1,
+    "positive_rule": "HadHeartAttack == Yes OR HadAngina == Yes",
+    "negative_rule": "HadHeartAttack == No AND HadAngina == No",
+    "otherwise": "missing"
+  },
+  "row_id": "1-based record position in with_nans source, bound to its SHA-256",
+  "is_complete_case": "All original 40 fields present before any transformation",
+  "split": {
+    "ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "method": "stratified 70/30, then stratified 50/50 of held-out records",
+    "stratify": "heart_history",
+    "unknown_labels": "excluded from split.csv"
+  },
+  "columns": {
+    "State": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Alabama",
+        "Alaska",
+        "Arizona",
+        "Arkansas",
+        "California",
+        "Colorado",
+        "Connecticut",
+        "Delaware",
+        "District of Columbia",
+        "Florida",
+        "Georgia",
+        "Guam",
+        "Hawaii",
+        "Idaho",
+        "Illinois",
+        "Indiana",
+        "Iowa",
+        "Kansas",
+        "Kentucky",
+        "Louisiana",
+        "Maine",
+        "Maryland",
+        "Massachusetts",
+        "Michigan",
+        "Minnesota",
+        "Mississippi",
+        "Missouri",
+        "Montana",
+        "Nebraska",
+        "Nevada",
+        "New Hampshire",
+        "New Jersey",
+        "New Mexico",
+        "New York",
+        "North Carolina",
+        "North Dakota",
+        "Ohio",
+        "Oklahoma",
+        "Oregon",
+        "Pennsylvania",
+        "Puerto Rico",
+        "Rhode Island",
+        "South Carolina",
+        "South Dakota",
+        "Tennessee",
+        "Texas",
+        "Utah",
+        "Vermont",
+        "Virgin Islands",
+        "Virginia",
+        "Washington",
+        "West Virginia",
+        "Wisconsin",
+        "Wyoming"
+      ]
+    },
+    "Sex": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Female",
+        "Male"
+      ]
+    },
+    "GeneralHealth": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Excellent",
+        "Fair",
+        "Good",
+        "Poor",
+        "Very good"
+      ]
+    },
+    "PhysicalHealthDays": {
+      "dtype": "Float64",
+      "missing_value": null,
+      "observed_categories": null
+    },
+    "MentalHealthDays": {
+      "dtype": "Float64",
+      "missing_value": null,
+      "observed_categories": null
+    },
+    "LastCheckupTime": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "5 or more years ago",
+        "Within past 2 years (1 year but less than 2 years ago)",
+        "Within past 5 years (2 years but less than 5 years ago)",
+        "Within past year (anytime less than 12 months ago)"
+      ]
+    },
+    "PhysicalActivities": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "SleepHours": {
+      "dtype": "Float64",
+      "missing_value": null,
+      "observed_categories": null
+    },
+    "RemovedTeeth": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "1 to 5",
+        "6 or more, but not all",
+        "All",
+        "None of them"
+      ]
+    },
+    "HadHeartAttack": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadAngina": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadStroke": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadAsthma": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadSkinCancer": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadCOPD": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadDepressiveDisorder": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadKidneyDisease": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadArthritis": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HadDiabetes": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "No, pre-diabetes or borderline diabetes",
+        "Yes",
+        "Yes, but only during pregnancy (female)"
+      ]
+    },
+    "DeafOrHardOfHearing": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "BlindOrVisionDifficulty": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "DifficultyConcentrating": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "DifficultyWalking": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "DifficultyDressingBathing": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "DifficultyErrands": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "SmokerStatus": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Current smoker - now smokes every day",
+        "Current smoker - now smokes some days",
+        "Former smoker",
+        "Never smoked"
+      ]
+    },
+    "ECigaretteUsage": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Never used e-cigarettes in my entire life",
+        "Not at all (right now)",
+        "Use them every day",
+        "Use them some days"
+      ]
+    },
+    "ChestScan": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "RaceEthnicityCategory": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Black only, Non-Hispanic",
+        "Hispanic",
+        "Multiracial, Non-Hispanic",
+        "Other race only, Non-Hispanic",
+        "White only, Non-Hispanic"
+      ]
+    },
+    "AgeCategory": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Age 18 to 24",
+        "Age 25 to 29",
+        "Age 30 to 34",
+        "Age 35 to 39",
+        "Age 40 to 44",
+        "Age 45 to 49",
+        "Age 50 to 54",
+        "Age 55 to 59",
+        "Age 60 to 64",
+        "Age 65 to 69",
+        "Age 70 to 74",
+        "Age 75 to 79",
+        "Age 80 or older"
+      ]
+    },
+    "HeightInMeters": {
+      "dtype": "Float64",
+      "missing_value": null,
+      "observed_categories": null
+    },
+    "WeightInKilograms": {
+      "dtype": "Float64",
+      "missing_value": null,
+      "observed_categories": null
+    },
+    "BMI": {
+      "dtype": "Float64",
+      "missing_value": null,
+      "observed_categories": null
+    },
+    "AlcoholDrinkers": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "HIVTesting": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "FluVaxLast12": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "PneumoVaxEver": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "TetanusLast10Tdap": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No, did not receive any tetanus shot in the past 10 years",
+        "Yes, received Tdap",
+        "Yes, received tetanus shot but not sure what type",
+        "Yes, received tetanus shot, but not Tdap"
+      ]
+    },
+    "HighRiskLastYear": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "CovidPos": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Tested positive using home test without a health professional",
+        "Yes"
+      ]
+    }
+  },
+  "schema_note": "Observed categories describe the source, not fitted preprocessing parameters.",
+  "numeric_domain_checks": [
+    {
+      "column": "PhysicalHealthDays",
+      "domain_rule": "integer in [0, 30]"
+    },
+    {
+      "column": "MentalHealthDays",
+      "domain_rule": "integer in [0, 30]"
+    },
+    {
+      "column": "SleepHours",
+      "domain_rule": "integer in [1, 24]"
+    },
+    {
+      "column": "HeightInMeters",
+      "domain_rule": "finite and > 0"
+    },
+    {
+      "column": "WeightInKilograms",
+      "domain_rule": "finite and > 0"
+    },
+    {
+      "column": "BMI",
+      "domain_rule": "finite and > 0"
+    }
+  ],
+  "bmi_consistency": {
+    "n_compared": 396326,
+    "median_absolute_difference": 0.07906451205655429,
+    "max_absolute_difference": 0.9492029948073792,
+    "n_absolute_difference_above_1": 0,
+    "note": "Rounded height and weight can differ from inputs used for the published BMI."
+  },
+  "duplicate_policy": "Retain identical survey responses, no respondent identifier is available.",
+  "preprocessing": "No imputation, scaling, resampling or outlier deletion at this stage.",
+  "versions": {
+    "python": "3.13.7",
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "22.0.0"
+  }
+}
