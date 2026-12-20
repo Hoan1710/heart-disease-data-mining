@@ -1,0 +1,71 @@
+{
+  "black": "26.12.0",
+  "ast_equivalent": true,
+  "files": {
+    "src/check.py": {
+      "before": "cb570a24383bb0f756b3d02497d59f0bea87d0bcdf518f659950f67eba72bd98",
+      "after": "838ced6d43d7c248d3a7bbcbeb1a8c431640337e2831dc63c1df01df5fedddac"
+    },
+    "src/check_app.py": {
+      "before": "6e18527487e70a5a73937375ff4b998ffe3a9c34c70499474b6c54cacf1a79cd",
+      "after": "10ad18b21ac770a8430fa80a6052b94e70b22407db3f85a1f439b9e707152a9e"
+    },
+    "src/common.py": {
+      "before": "c5b001ba4d929a2256409ec43ed83a9f60007968953c1ce932da73a6a246d243",
+      "after": "b7e57ad7c0b0b92ffd7e809ab47b1507ecbb34bcccdd6846361d922ba754a35b"
+    },
+    "src/decision.py": {
+      "before": "4cac7cd9496f7de97464cbbf1ca066920a5cd60be5db8df148c34c6c6c985ab2",
+      "after": "4cac7cd9496f7de97464cbbf1ca066920a5cd60be5db8df148c34c6c6c985ab2"
+    },
+    "src/deck.py": {
+      "before": "27fa5086a60c1dc0f23ae47292ee3fba7e5dfb33ae5866b8dd7dd75df51b70e0",
+      "after": "926a2b3e0531e2a56569a4ee338f2c95cf41f04774a247e88b7bf1b0133a194c"
+    },
+    "src/extra_figures.py": {
+      "before": "e13e82b7ceded197e6c0d1ba907b008e9df41a3a6d8efd1abdafd953f608ffc0",
+      "after": "cacd9e62792d87a6f5483d3e642c03e3f2f799d0a24479e2ca5df432307f9f1f"
+    },
+    "src/figures.py": {
+      "before": "7676bb841c6c49b369d69ebec37a77445983f09838ee11a70fe146ab4176fdd0",
+      "after": "07c159dbf3aee17be50b4f7469b280578c10f263b59db5d7918daf940d92061c"
+    },
+    "src/package.py": {
+      "before": "c918df9370c6638076559031b2ab8fde38cdfd13a188a323beb0c24947dfd45e",
+      "after": "0797822ec0a902718b52bd02251586f952c93eb6baab045df233c10377265b7c"
+    },
+    "src/analysis/sensitivity.py": {
+      "before": "9d85db751b254bad7807495ec38f145bac8eeb5cc809c8f901454df31fa39f9b",
+      "after": "5e5fde22cea3c37396787f95ecda723c4202a323e8e89235419954967656525c"
+    },
+    "src/analysis/statistics.py": {
+      "before": "3c86222672147958276d5b2f33d0442ff25123b3b38368b011d0b0b2d956cbc6",
+      "after": "c6441ff8b1221d84cb3009fe563f8ccbd94820fcfd6bcaa760a38a05e471b6e2"
+    },
+    "src/explain/explain.py": {
+      "before": "7924936c681672e985c0727cf33cb380d2959494387e737b01d263b1e78ede74",
+      "after": "f34b57ff8bd647a8b3f5ea9be59bf1284c87f22fb09b9e3d52f3561ddda81a49"
+    },
+    "src/mining/clusters.py": {
+      "before": "611f6349710161b67bac8faef75b5ce1c2a0de1d19c6016097e222b823faf64a",
+      "after": "d99069ec6e8b97d0249f4fe760e0f83f027d0d2d8e1277a05ee7183f73fcd8fb"
+    },
+    "src/mining/rules.py": {
+      "before": "b2646fda69b21d8be4ae8537aacfcebad914b1f59a23ce48d3b48b6487bfcb06",
+      "after": "f64562829ba5d061f6f69d376e0ad873435736a8a530e1e1b037947021d889ea"
+    },
+    "src/modeling/evaluate.py": {
+      "before": "e5f5fd62408c0a121b73891ec7aae4ee9ac68e5408de70fae22263c5648e60bc",
+      "after": "6e31d88363d6cbc71a7d2821164d960496190dad147100b652881a28717354bd"
+    },
+    "src/modeling/train.py": {
+      "before": "e96d63ce167f9617e95da8297f91002f75dca5bb4c28e03b1dc97ee25e0a9592",
+      "after": "b419069ae65922f3f394eac9493d20bc9cf2b38fcbef865bee56795831b1ae2c"
+    },
+    "app/streamlit_app.py": {
+      "before": "2de6d7532f8da1c64532af9600e1fa3010a0e378a2085c4509992b966b6e5ef1",
+      "after": "7555f0343377ed0c9c814a5ae0cea312bb3ab88b41e5b71dd33bdb11a02c3350"
+    }
+  },
+  "scope": "Historical formatting check for version 1.0, before the expanded analysis."
+}

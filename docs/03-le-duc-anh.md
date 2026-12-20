@@ -1,5 +1,11 @@
 # Lê Đức Anh — Luật kết hợp và phân cụm
 
+## Đợt mở rộng 1.2 · ưu tiên hiện hành
+
+Đức Anh · C6 — khai phá nhóm con, so sánh ba thuật toán phân cụm trên cùng mẫu, kiểm độ ổn định, mô tả nhãn sau khi fit. Xem [quy trình](ke-hoach-du-an.md) và thư mục outputs/research. Tiếp tục báo cáo theo kế hoạch 1.2.1. Tạm dừng slide và ZIP.
+
+**Trước mỗi phiên**, đọc kỹ toàn bộ [kế hoạch dự án](ke-hoach-du-an.md), kiểm tra nhật ký mục 12 rồi thực hiện phần C theo mục 6.
+
 Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
 
 **Đức Anh bàn giao hai bảng.** Bảng thứ nhất cho thấy các tổ hợp đặc điểm đi cùng tiền sử bệnh tim. Bảng thứ hai mô tả các hồ sơ sức khỏe thường gặp. Dùng train và validation của Hoan với tỷ lệ lớp tự nhiên. Phụ trách `src/mining/`, `outputs/mining/` và `reports/sections/mining.md`. [Quy ước chung](../AGENTS.md)

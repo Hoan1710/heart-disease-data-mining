@@ -1,0 +1,77 @@
+{
+  "command": "python -m src.research.clusters",
+  "git": "834b0fafd8124af5e875ff42883bc4473e2e8865",
+  "dirty": true,
+  "code": {
+    "common.py": "b7e57ad7c0b0b92ffd7e809ab47b1507ecbb34bcccdd6846361d922ba754a35b",
+    "clusters.py": "97254c6ce79c0376b4a0632518ceffadf182841e1357d89843f627518a7b9532"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-20T07:50:49.503007+00:00",
+  "sets": {
+    "train": 308077,
+    "pool": 20000,
+    "fit": 3000,
+    "check": 4000,
+    "silhouette": 1500
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "profile.csv",
+    "runs.csv",
+    "summary.csv"
+  ],
+  "fields": [
+    "AgeCategory",
+    "Sex",
+    "BMI",
+    "SleepHours",
+    "SmokerStatus",
+    "PhysicalActivities",
+    "GeneralHealth",
+    "PhysicalHealthDays",
+    "MentalHealthDays",
+    "RemovedTeeth",
+    "HadStroke",
+    "HadCOPD",
+    "HadAsthma",
+    "HadKidneyDisease",
+    "HadArthritis",
+    "HadDepressiveDisorder",
+    "HadDiabetes",
+    "HadSkinCancer",
+    "DeafOrHardOfHearing",
+    "BlindOrVisionDifficulty",
+    "DifficultyWalking",
+    "DifficultyDressingBathing",
+    "DifficultyErrands",
+    "DifficultyConcentrating"
+  ],
+  "seeds": [
+    42,
+    21,
+    84
+  ],
+  "selection": "Max mean silhouette then ARI, min share 5%, ARI>=.5. Ward assigned by nearest centroid. Profile seed 42, Yes among available.",
+  "best": {
+    "method": "Ward",
+    "k": 2,
+    "ARI": 0.5169860516614434,
+    "silhouette": 0.20929997165997824,
+    "min_share": 0.0505
+  }
+}

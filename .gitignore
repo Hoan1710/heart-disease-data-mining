@@ -16,7 +16,12 @@
 
 # Pipeline nhị phân huấn luyện trên máy của nhóm
 /outputs/modeling/*.joblib
+/outputs/mining/*.joblib
+/BRFSS-2022*.zip
 
 # Môi trường Python cục bộ
 /.venv/
 __pycache__/
+
+/data.zip
+/reports/slides/

@@ -1,0 +1,5 @@
+question,split,sample,method,contrast,reference,n,positive,estimate,unit,ci_low,ci_high,p_raw,min_cell
+group,train,available,AgeCategory+Sex,Current,Former smoker,279045,25532,1.404829191374156,OR,1.3473073519016425,1.4648068639656915,3.598186101303177e-57,5
+group,train,available,AgeCategory+Sex,Current,Former smoker,279045,25532,0.024733242410268322,standardized difference,0.020135425265641032,0.02933105955489561,,5
+group,train,complete,AgeCategory+Sex,Current,Former smoker,172045,15115,1.392861765108612,OR,1.3192247928175753,1.470609032868406,5.9730468261211365e-33,2
+group,train,complete,AgeCategory+Sex,Current,Former smoker,172045,15115,0.021730484950837223,standardized difference,0.015962953641888964,0.02749801625978548,,2

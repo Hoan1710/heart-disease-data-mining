@@ -1,0 +1,29 @@
+question,split,sample,method,contrast,reference,n,positive,estimate,unit,ci_low,ci_high,p_raw,min_cell
+group,train,available,AgeCategory+Sex,Current,Former smoker,279045,25532,1.404829191374156,OR,1.3473073519016423,1.4648068639656917,3.598186101303177e-57,5.0
+group,train,available,AgeCategory+Sex,Current,Former smoker,279045,25532,0.0247332424102683,standardized difference,0.020135425265641,0.0293310595548956,,5.0
+group,train,complete,AgeCategory+Sex,Current,Former smoker,172045,15115,1.392861765108612,OR,1.319224792817575,1.470609032868406,5.973046826121137e-33,2.0
+group,train,complete,AgeCategory+Sex,Current,Former smoker,172045,15115,0.0217304849508372,standardized difference,0.0159629536418889,0.0274980162597854,,2.0
+,validation,all,,,,66017,5963,0.09032521926170532,prior,,,,
+,validation,complete,,,,37108,3248,0.0875282957852754,prior,,,,
+,validation,all,,,,66017,5963,0.08949624743313683,threshold,,,,
+,validation,complete,,,,37108,3248,0.08949624743313683,threshold,,,,
+,validation,all,,,,66017,5963,0.2674688209039237,AP,,,,
+,validation,complete,,,,37108,3248,0.2650578979409419,AP,,,,
+,validation,all,,,,66017,5963,0.7999917688256879,roc_auc,,,,
+,validation,complete,,,,37108,3248,0.8025009847488498,roc_auc,,,,
+,validation,all,,,,66017,5963,0.1910567475436134,precision,,,,
+,validation,complete,,,,37108,3248,0.1856047280658552,precision,,,,
+,validation,all,,,,66017,5963,0.7989267147409023,recall,,,,
+,validation,complete,,,,37108,3248,0.812192118226601,recall,,,,
+,validation,all,,,,66017,5963,0.3083694737523464,F1,,,,
+,validation,complete,,,,37108,3248,0.30215909741710095,F1,,,,
+,validation,all,,,,66017,5963,0.4882448193166212,F2,,,,
+,validation,complete,,,,37108,3248,0.48483734607608897,F2,,,,
+,validation,all,,,,66017,5963,4764.0,TP,,,,
+,validation,complete,,,,37108,3248,2638.0,TP,,,,
+,validation,all,,,,66017,5963,20171.0,FP,,,,
+,validation,complete,,,,37108,3248,11575.0,FP,,,,
+,validation,all,,,,66017,5963,39883.0,TN,,,,
+,validation,complete,,,,37108,3248,22285.0,TN,,,,
+,validation,all,,,,66017,5963,1199.0,FN,,,,
+,validation,complete,,,,37108,3248,610.0,FN,,,,

@@ -1,0 +1,257 @@
+{
+  "command": "python -m src.modeling.train",
+  "git": "834b0fafd8124af5e875ff42883bc4473e2e8865",
+  "dirty": true,
+  "code": {
+    "common.py": "c5b001ba4d929a2256409ec43ed83a9f60007968953c1ce932da73a6a246d243",
+    "train.py": "e96d63ce167f9617e95da8297f91002f75dca5bb4c28e03b1dc97ee25e0a9592"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-19T18:02:12.385369+00:00",
+  "sets": {
+    "train": 308077,
+    "cv": 60000,
+    "validation": 66017
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "cv.csv",
+    "metrics.csv",
+    "pipeline.joblib"
+  ],
+  "hash": "de8e54956d9365d0584badde8d8f478a06f7587cc1b38043d26e0ea38aff10ad",
+  "features": [
+    "AgeCategory",
+    "Sex",
+    "BMI",
+    "SmokerStatus",
+    "PhysicalActivities",
+    "SleepHours",
+    "HadDiabetes",
+    "AlcoholDrinkers"
+  ],
+  "schema": {
+    "AgeCategory": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Age 18 to 24",
+        "Age 25 to 29",
+        "Age 30 to 34",
+        "Age 35 to 39",
+        "Age 40 to 44",
+        "Age 45 to 49",
+        "Age 50 to 54",
+        "Age 55 to 59",
+        "Age 60 to 64",
+        "Age 65 to 69",
+        "Age 70 to 74",
+        "Age 75 to 79",
+        "Age 80 or older"
+      ]
+    },
+    "Sex": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Female",
+        "Male"
+      ]
+    },
+    "BMI": {
+      "dtype": "Float64",
+      "missing_value": null,
+      "observed_categories": null
+    },
+    "SmokerStatus": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "Current smoker - now smokes every day",
+        "Current smoker - now smokes some days",
+        "Former smoker",
+        "Never smoked"
+      ]
+    },
+    "PhysicalActivities": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    },
+    "SleepHours": {
+      "dtype": "Float64",
+      "missing_value": null,
+      "observed_categories": null
+    },
+    "HadDiabetes": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "No, pre-diabetes or borderline diabetes",
+        "Yes",
+        "Yes, but only during pregnancy (female)"
+      ]
+    },
+    "AlcoholDrinkers": {
+      "dtype": "string",
+      "missing_value": null,
+      "observed_categories": [
+        "No",
+        "Yes"
+      ]
+    }
+  },
+  "encoded": [
+    "cat__AgeCategory_Age 18 to 24",
+    "cat__AgeCategory_Age 25 to 29",
+    "cat__AgeCategory_Age 30 to 34",
+    "cat__AgeCategory_Age 35 to 39",
+    "cat__AgeCategory_Age 40 to 44",
+    "cat__AgeCategory_Age 45 to 49",
+    "cat__AgeCategory_Age 50 to 54",
+    "cat__AgeCategory_Age 55 to 59",
+    "cat__AgeCategory_Age 60 to 64",
+    "cat__AgeCategory_Age 65 to 69",
+    "cat__AgeCategory_Age 70 to 74",
+    "cat__AgeCategory_Age 75 to 79",
+    "cat__AgeCategory_Age 80 or older",
+    "cat__AgeCategory_Missing",
+    "cat__Sex_Female",
+    "cat__Sex_Male",
+    "cat__SmokerStatus_Current smoker - now smokes every day",
+    "cat__SmokerStatus_Current smoker - now smokes some days",
+    "cat__SmokerStatus_Former smoker",
+    "cat__SmokerStatus_Missing",
+    "cat__SmokerStatus_Never smoked",
+    "cat__PhysicalActivities_Missing",
+    "cat__PhysicalActivities_No",
+    "cat__PhysicalActivities_Yes",
+    "cat__HadDiabetes_Missing",
+    "cat__HadDiabetes_No",
+    "cat__HadDiabetes_No, pre-diabetes or borderline diabetes",
+    "cat__HadDiabetes_Yes",
+    "cat__HadDiabetes_Yes, but only during pregnancy (female)",
+    "cat__AlcoholDrinkers_Missing",
+    "cat__AlcoholDrinkers_No",
+    "cat__AlcoholDrinkers_Yes",
+    "num__BMI",
+    "num__SleepHours"
+  ],
+  "mapping": [
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "AgeCategory",
+    "Sex",
+    "Sex",
+    "SmokerStatus",
+    "SmokerStatus",
+    "SmokerStatus",
+    "SmokerStatus",
+    "SmokerStatus",
+    "PhysicalActivities",
+    "PhysicalActivities",
+    "PhysicalActivities",
+    "HadDiabetes",
+    "HadDiabetes",
+    "HadDiabetes",
+    "HadDiabetes",
+    "HadDiabetes",
+    "AlcoholDrinkers",
+    "AlcoholDrinkers",
+    "AlcoholDrinkers",
+    "BMI",
+    "SleepHours"
+  ],
+  "positive_class": 1,
+  "classes": [
+    0,
+    1
+  ],
+  "unit": "predict_proba class 1",
+  "model": "M3_default",
+  "params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 16,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 30,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 4,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "threshold": 0.08949624743313683,
+  "validation": {
+    "model": "M3_default",
+    "split": "validation",
+    "mode": "locked",
+    "seconds": 35.63709089998156,
+    "params": "{\"max_depth\": 16, \"min_samples_leaf\": 30}",
+    "n": 66017,
+    "positive": 5963,
+    "prior": 0.09032521926170532,
+    "threshold": 0.08949624743313683,
+    "AP": 0.2674688209039237,
+    "roc_auc": 0.7999917688256879,
+    "precision": 0.1910567475436134,
+    "recall": 0.7989267147409023,
+    "F1": 0.3083694737523464,
+    "F2": 0.4882448193166212,
+    "TP": 4764,
+    "FP": 20171,
+    "TN": 39883,
+    "FN": 1199
+  },
+  "example": {
+    "AgeCategory": "Age 80 or older",
+    "Sex": "Female",
+    "BMI": 26.57,
+    "SmokerStatus": "Never smoked",
+    "PhysicalActivities": "No",
+    "SleepHours": 6.0,
+    "HadDiabetes": "No",
+    "AlcoholDrinkers": "No"
+  },
+  "score": 0.19571275286808767,
+  "criterion": "AP rounded 6, Logistic, default. Max F2 then recall then threshold. score >= threshold",
+  "test_plan": "AP ROC-AUC PR precision recall F1 F2 confusion. Errors by age3 and sex."
+}

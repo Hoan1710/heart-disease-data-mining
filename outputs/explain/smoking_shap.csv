@@ -1,0 +1,66 @@
+AgeCategory,SmokerStatus,size,mean
+Age 18 to 24,Current smoker - now smokes some days,1,0.009559154433527513
+Age 18 to 24,Former smoker,2,0.021913926649991075
+Age 18 to 24,Never smoked,22,-0.015381309597705844
+Age 18 to 24,,1,0.0006652526819188173
+Age 25 to 29,Current smoker - now smokes every day,1,0.020679161267679293
+Age 25 to 29,Current smoker - now smokes some days,1,0.008491113276749937
+Age 25 to 29,Former smoker,5,0.01898716219877454
+Age 25 to 29,Never smoked,18,-0.01255360580413082
+Age 25 to 29,,1,0.0011709138815332804
+Age 30 to 34,Current smoker - now smokes every day,2,0.019969188972633247
+Age 30 to 34,Current smoker - now smokes some days,2,0.009408833059827794
+Age 30 to 34,Former smoker,5,0.0207207926406978
+Age 30 to 34,Never smoked,16,-0.013913317571310226
+Age 30 to 34,,3,0.0011897326948663396
+Age 35 to 39,Current smoker - now smokes every day,1,0.02136008729190789
+Age 35 to 39,Current smoker - now smokes some days,4,0.008752414879618689
+Age 35 to 39,Former smoker,12,0.018173614863128722
+Age 35 to 39,Never smoked,26,-0.013333877536619031
+Age 35 to 39,,3,0.004987001165297635
+Age 40 to 44,Current smoker - now smokes every day,4,0.018639395405607554
+Age 40 to 44,Current smoker - now smokes some days,3,0.010910937219617478
+Age 40 to 44,Former smoker,8,0.0166254648215454
+Age 40 to 44,Never smoked,14,-0.012010622517767088
+Age 40 to 44,,1,0.002727527147027207
+Age 45 to 49,Current smoker - now smokes every day,3,0.02470966393886138
+Age 45 to 49,Current smoker - now smokes some days,2,0.01631668892409247
+Age 45 to 49,Former smoker,9,0.021211213236460223
+Age 45 to 49,Never smoked,9,-0.014777044168505886
+Age 45 to 49,,2,0.002497410034720854
+Age 50 to 54,Current smoker - now smokes every day,1,0.028514902759742243
+Age 50 to 54,Former smoker,9,0.028245494264595675
+Age 50 to 54,Never smoked,22,-0.016859155794363038
+Age 50 to 54,,4,0.0035916845340273063
+Age 55 to 59,Current smoker - now smokes every day,7,0.029334923975705605
+Age 55 to 59,Current smoker - now smokes some days,2,0.01844412714479243
+Age 55 to 59,Former smoker,10,0.02408033518390382
+Age 55 to 59,Never smoked,24,-0.01710560643348332
+Age 55 to 59,,3,0.0015955469755833535
+Age 60 to 64,Current smoker - now smokes every day,8,0.029913770996925274
+Age 60 to 64,Current smoker - now smokes some days,3,0.020108734391439193
+Age 60 to 64,Former smoker,18,0.029816455137558054
+Age 60 to 64,Never smoked,24,-0.016905362477568953
+Age 60 to 64,,3,0.004297468800597284
+Age 65 to 69,Current smoker - now smokes every day,4,0.028508940845025088
+Age 65 to 69,Current smoker - now smokes some days,1,0.030005603298791553
+Age 65 to 69,Former smoker,19,0.027621390066954146
+Age 65 to 69,Never smoked,32,-0.020034479457031594
+Age 65 to 69,,6,0.0049902481956507275
+Age 70 to 74,Current smoker - now smokes every day,1,0.0340888277364583
+Age 70 to 74,Current smoker - now smokes some days,2,0.015420909716023796
+Age 70 to 74,Former smoker,9,0.02577741847828742
+Age 70 to 74,Never smoked,24,-0.01909798054921291
+Age 70 to 74,,6,0.002911846557321037
+Age 75 to 79,Current smoker - now smokes every day,2,0.030226228342902853
+Age 75 to 79,Former smoker,10,0.026783138983563926
+Age 75 to 79,Never smoked,17,-0.01954192694014171
+Age 75 to 79,,1,-0.0027110392714350864
+Age 80 or older,Current smoker - now smokes every day,1,0.015317982892029743
+Age 80 or older,Former smoker,13,0.025756182524165148
+Age 80 or older,Never smoked,20,-0.0170287763302631
+Age 80 or older,,1,-0.003615496701021048
+,Current smoker - now smokes some days,1,0.008547609961877914
+,Former smoker,2,0.03656573889581066
+,Never smoked,8,-0.017532188355951155
+,,1,0.0021672612711972385

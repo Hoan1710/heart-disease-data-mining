@@ -2,50 +2,97 @@
 
 Bài tập lớn môn Khai phá và phân tích dữ liệu.
 
-Xem [hướng dẫn chung](AGENTS.md) để theo dõi kế hoạch 4 tuần, phân công và cấu trúc dự án. Kế hoạch từng thành viên cùng từ điển dữ liệu nằm trong [docs/](docs/).
+**Bắt đầu tại đây.** Mỗi phiên làm việc cần đọc kỹ toàn bộ [kế hoạch 4 tuần của 5 thành viên](docs/ke-hoach-du-an.md) và [quy ước dự án](AGENTS.md). Mục 12 của kế hoạch ghi trạng thái bàn giao và các việc chưa nghiệm thu.
 
-Hai CSV nguồn được đặt trong `data/raw/`. Dùng `heart_2022_with_nans.csv` cho phân tích chính và `heart_2022_no_nans.csv` để đối chiếu trên các phản hồi đầy đủ. Các đường dẫn trong tài liệu được tính từ gốc dự án.
+[Tài liệu tham khảo](docs/tai-lieu-tham-khao.md) gồm bảy bài báo liên quan đến phân cụm, lựa chọn đặc trưng, học máy và giải thích mô hình, cùng các nguồn dữ liệu BRFSS.
 
-## Chuẩn bị dữ liệu
+## Đang triển khai · phiên bản 1.2
 
-Đã kiểm tra bước này với Python 3.13.7. Chạy từ thư mục gốc của dự án sau khi đặt hai CSV vào `data/raw/`.
+Mở trang **Khám phá mở rộng** trên dashboard tại repo để xem thí nghiệm mới. [Báo cáo PDF](reports/report.pdf) và [bản Markdown](reports/report.md) đã cập nhật theo thí nghiệm 1.2. Slide và ZIP vẫn ở bản 1.1.
+
+```powershell
+$py = ".venv\Scripts\python.exe"
+& $py -m streamlit run app/streamlit_app.py
+```
+
+### Tái tạo phần mở rộng
+
+Dùng môi trường đã cài requirements, survey.parquet, split.csv và các bảng EDA từ bước discover, atlas. Các lệnh dưới đây chỉ dùng train và các kết quả tổng hợp đã lưu. Không chạy lại bước đánh giá test.
+
+```powershell
+$py = ".venv\Scripts\python.exe"
+foreach ($step in "search","interactions","clusters","models","scale","charts","verify") {
+    & $py -m "src.research.$step"
+    if ($LASTEXITCODE -ne 0) { throw "Dừng ở $step" }
+}
+& $py -m src.check_app
+```
+
+| Thao tác | Đầu ra và cách đọc |
+|---|---|
+| Sàng lọc | [screen.csv](outputs/research/search/screen.csv) giữ một tổ hợp mức cho mỗi bộ biến. 11 dòng n bằng 0 đánh dấu không có ô hợp lệ đạt 800 người. |
+| Kiểm tra nội bộ | [check.csv](outputs/research/search/check.csv) so điều kiện thêm với phần còn lại của nhóm cha. [contrasts.csv](outputs/research/interactions/contrasts.csv) đo tương tác trên thang cộng, tách riêng hai họ kiểm định thô và chuẩn hóa. |
+| Phân cụm | [summary.csv](outputs/research/clusters/summary.csv) so 12 cấu hình. Đọc cả ARI và tỷ trọng cụm nhỏ nhất. |
+| Học máy | [60.000 dòng](outputs/research/models/metrics.csv) và [toàn train](outputs/research/scale/metrics.csv) là hai quy mô khác nhau. Lọc fold = OOF để xem dự đoán gộp ngoài fold. |
+| Giải thích | [importance.csv](outputs/research/models/importance.csv) gồm SHAP tuyến tính, hoán vị theo nhóm và biên độ hệ số của Logistic. [Biểu đồ](outputs/research/charts) và [kiểm tra](outputs/research/integrity.json). |
+
+## Tài liệu cũ và cài đặt môi trường
+
+- [Báo cáo PDF](reports/report.pdf) · [Markdown](reports/report.md) · [20 slide PDF](reports/slides/BRFSS-2022.pdf) · [Kịch bản demo](reports/slides/demo.md) · [Bảng truy nguồn phát hiện](reports/findings.csv).
+- Mở trực tiếp hai PDF nếu chỉ cần đọc và trình bày. Để dùng app, giải nén toàn bộ gói BRFSS-2022-BTL.zip vào một thư mục riêng. Bản ZIP có pipeline đã khóa và bảng tổng hợp, không cần tải lại CSV để demo. Git bỏ qua các tệp joblib. Chỉ nạp bản do nhóm tạo từ nguồn tin cậy.
+- Đã dùng Python 3.13.9 64-bit, PowerShell trên Windows. Thực hiện tại thư mục chứa README. Nếu đã có môi trường đúng phiên bản, bỏ qua lệnh tạo môi trường.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe src/data/prepare.py
+.venv\Scripts\python.exe -m pip check
+.venv\Scripts\python.exe -m src.check_app
+.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py --server.address 127.0.0.1
 ```
 
-Nếu môi trường hiện tại đã cài đủ các phiên bản trong `requirements.txt`, có thể chạy `python src/data/prepare.py`. Chạy lại cùng nguồn và phiên bản thư viện sẽ tái tạo cùng ID và tập chia. Nguồn được nhận diện bằng SHA-256 trong `configs/data_contract.json`.
+Mở địa chỉ localhost mà Streamlit in ra. Kiểm hồ sơ mẫu đạt điểm 0,195713. Dừng bằng Ctrl+C. Trên macOS hoặc Linux dùng .venv/bin/python thay đường dẫn Python Windows.
 
-| Tệp bàn giao | Nội dung |
-|---|---|
-| `data/processed/survey.parquet` | 445.132 dòng gốc cùng `row_id`, `is_complete_case` và nhãn nullable `heart_history` |
-| `data/splits/split.csv` | 440.111 dòng xác định nhãn, mỗi `row_id` thuộc đúng một tập |
-| `configs/data_contract.json` | Nguồn, hash, seed, quy tắc nhãn, tám biến đầu vào, kiểu dữ liệu và các mức danh mục |
-| `configs/example_input.json` | Một hồ sơ đầy đủ lấy từ train theo đúng tám biến để kiểm tra giao diện |
-| `data/processed/quality_summary.csv` | Số thiếu, số mức và thống kê mô tả của 40 cột |
-| `data/processed/category_counts.csv` | Tần số từng mức và giá trị thiếu của biến phân loại |
-| `data/processed/numeric_checks.csv` | Kiểm tra miền số và cờ ngoại lai IQR |
-| `data/processed/complete_case_comparison.csv` | Đối chiếu thành phần tuổi, giới, nhãn theo trạng thái đủ 40 trường |
-| `data/processed/sample_flow.csv`, `data/processed/split_summary.csv` | Luồng chọn mẫu và số ca theo tập chia |
+## Tái tạo thí nghiệm trong thư mục mới
 
-Ví dụ lấy train để bắt đầu EDA hoặc huấn luyện.
+Bảo toàn bản nộp. Tạo thư mục làm việc mới và sao chép riêng src, configs, requirements.txt cùng app, không sao chép outputs cũ. Cài môi trường như trên. Tải hai CSV 2022 từ [Kaggle](https://www.kaggle.com/datasets/kamilpytlak/personal-key-indicators-of-heart-disease/data), đặt vào data/raw với tên heart_2022_with_nans.csv và heart_2022_no_nans.csv. Kiểm tra hash với configs/data_contract.json trước khi tái tạo. Không cộng hai tệp. Chạy lần lượt và dừng nếu có lỗi.
 
-```python
-import json
-from pathlib import Path
-import pandas as pd
-
-survey = pd.read_parquet("data/processed/survey.parquet")
-splits = pd.read_csv("data/splits/split.csv")
-contract = json.loads(Path("configs/data_contract.json").read_text(encoding="utf-8"))
-train_ids = splits.loc[splits["split"].eq("train"), ["row_id"]]
-train = train_ids.merge(survey, on="row_id", validate="one_to_one")
-X_train = train[contract["features"]]
-y_train = train["heart_history"].astype(int)
+```powershell
+New-Item -ItemType Directory -Force -Path data/processed,data/splits,outputs/analysis,outputs/mining,outputs/modeling,outputs/explain
+$env:OMP_NUM_THREADS="1"
+$env:OPENBLAS_NUM_THREADS="1"
+$env:MKL_NUM_THREADS="1"
+$py = ".venv\Scripts\python.exe"
+& $py src/data/prepare.py
+& $py src/analysis/smoking.py
+& $py -m src.analysis.statistics
+& $py -m src.analysis.discover
+& $py -m src.analysis.robustness
+& $py -m src.analysis.atlas
+& $py -m src.analysis.blocks
+& $py -m src.analysis.check_exploration
+& $py -m src.mining.rules
+& $py -m src.mining.clusters
+& $py -m src.modeling.train
+& $py -m src.analysis.sensitivity
+& $py -m src.explain.explain
+& $py -m src.figures
+& $py -m src.check --preflight
 ```
 
-Các trường nguồn được giữ nguyên giá trị. Phần điền thiếu, mã hóa và chuẩn hóa sẽ được fit trong train của từng pipeline. Số thiếu và thống kê toàn nguồn phục vụ kiểm kê chất lượng. Khi thực hiện EDA theo nhãn, kiểm định hoặc khám phá luật, chọn đúng train bằng `split.csv`.
+Thí nghiệm blocks dùng ba fold trên toàn train để đánh giá các nhóm biến sau khám phá. Mô hình chính vẫn dùng tám biến. Các lệnh chọn mô hình bên dưới dành cho tái tạo từ đầu trong thư mục mới.
 
-Xem [kết quả phần dữ liệu của Hoan](reports/sections/data.md) để biết số liệu đã kiểm tra và các mốc bàn giao còn phụ thuộc phần mô hình, thống kê của nhóm.
+FP-Growth có thể mất vài phút. Cố định seed 42, thử thêm 21 và 84 cho cụm. Kiểm chứng chéo 3 fold trên 60.000 dòng train phân tầng, sau đó fit lại trên toàn train. Các tệp JSON trong outputs ghi phiên bản, thời gian và mã nhận diện. Khi dùng bản giải nén không có Git, cài Git nếu cần ghi phiên bản mã nguồn.
+
+**Bản phát hành đã đánh giá test.** Không chạy đánh giá khi demo hoặc tổng duyệt. Lệnh cuối đã dùng trong lần chạy chính là `python -m src.modeling.evaluate --final`. Lệnh yêu cầu biên bản preflight và từ chối khi đã có kết quả test. Chỉ dùng cho lần tái lập độc lập đã khóa cấu hình. Không sử dụng kết quả test để chọn lại ngưỡng. Khi có kết quả cuối, dùng `python -m src.figures` và `python -m src.extra_figures` để dựng hình từ kết quả lưu và train. Trong repo đầy đủ, `python -m src.publish` chỉ dựng báo cáo PDF và Markdown. Tùy chọn `--slides` mới dựng thêm slide. Lệnh `python -m src.package` đóng gói và kiểm tra ZIP. Văn bản, chú thích và slide gắn với lần chạy đã rà soát, cần so lại số liệu nếu thay nguồn hay cấu hình.
+
+## Kết quả cần đối chiếu
+
+| Phần | Đầu ra | Kiểm tra |
+|---|---|---|
+| Nguồn | data/processed, data/splits | 440.111 ID có nhãn, 39.751 ca dương |
+| EDA | outputs/analysis | [38 biến, 12 hình mới](docs/phat-hien-du-lieu.md) · V và BH trong screen.csv · số ca theo mức trong levels.csv · bệnh kèm, mất răng, chức năng và sức khỏe tinh thần |
+| Khai phá | outputs/mining | 354 tập mục, 39 luật sau lọc, 2 cụm |
+| ML | outputs/modeling | Random Forest, AP test 0,2681, recall 79,52%, precision 18,87% |
+| SHAP | outputs/explain | 500 phản hồi validation, 8 biến, hai ví dụ ở hai phía ngưỡng |
+
+Các điểm dự đoán minh họa khả năng phân loại tiền sử tự báo cáo. Dữ liệu không cho phép suy luận nhân quả hoặc dự báo nguy cơ bệnh tim tương lai.

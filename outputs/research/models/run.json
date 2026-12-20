@@ -1,0 +1,98 @@
+{
+  "command": "python -m src.research.models",
+  "git": "834b0fafd8124af5e875ff42883bc4473e2e8865",
+  "dirty": true,
+  "code": {
+    "common.py": "b7e57ad7c0b0b92ffd7e809ab47b1507ecbb34bcccdd6846361d922ba754a35b",
+    "models.py": "180cdb39ce34f91b2f15a9187744c9611731c1fc47c0b0892254d857559494c1"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-20T07:50:34.552006+00:00",
+  "sets": {
+    "train": 60000
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "importance.csv",
+    "metrics.csv",
+    "rfecv.csv",
+    "selected.csv"
+  ],
+  "groups": {
+    "Dân số": [
+      "AgeCategory",
+      "Sex",
+      "State",
+      "RaceEthnicityCategory"
+    ],
+    "Bệnh kèm": [
+      "HadStroke",
+      "HadCOPD",
+      "HadAsthma",
+      "HadKidneyDisease",
+      "HadArthritis",
+      "HadDepressiveDisorder",
+      "HadDiabetes",
+      "HadSkinCancer"
+    ],
+    "Chức năng": [
+      "DeafOrHardOfHearing",
+      "BlindOrVisionDifficulty",
+      "DifficultyWalking",
+      "DifficultyDressingBathing",
+      "DifficultyErrands",
+      "DifficultyConcentrating"
+    ],
+    "Sức khỏe": [
+      "GeneralHealth",
+      "MentalHealthDays",
+      "PhysicalHealthDays",
+      "RemovedTeeth"
+    ],
+    "Hành vi": [
+      "PhysicalActivities",
+      "SleepHours",
+      "SmokerStatus",
+      "ECigaretteUsage",
+      "AlcoholDrinkers",
+      "HighRiskLastYear"
+    ],
+    "Thể trạng": [
+      "BMI",
+      "HeightInMeters",
+      "WeightInKilograms"
+    ],
+    "Chăm sóc và xét nghiệm": [
+      "ChestScan",
+      "LastCheckupTime",
+      "HIVTesting",
+      "CovidPos",
+      "FluVaxLast12",
+      "PneumoVaxEver",
+      "TetanusLast10Tdap"
+    ]
+  },
+  "design": "Fixed bins, missing level, 3 outer folds, grouped recursive elimination 3 inner folds, logistic refit. MI and linear SHAP top 15. Permutation 5 repeats.",
+  "estimators": {
+    "Bernoulli NB": "BernoulliNB()",
+    "Decision Tree": "DecisionTreeClassifier(max_depth=8, min_samples_leaf=60, random_state=42)",
+    "Random Forest": "RandomForestClassifier(max_depth=16, min_samples_leaf=12, n_estimators=80,\n                       n_jobs=2, random_state=42)",
+    "Extra Trees": "ExtraTreesClassifier(max_depth=16, min_samples_leaf=12, n_estimators=80,\n                     n_jobs=2, random_state=42)",
+    "AdaBoost": "AdaBoostClassifier(n_estimators=45, random_state=42)",
+    "HistGradientBoosting": "HistGradientBoostingClassifier(early_stopping=False, max_iter=75,\n                               max_leaf_nodes=15, random_state=42)"
+  }
+}

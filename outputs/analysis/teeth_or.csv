@@ -1,0 +1,10 @@
+question,split,sample,method,contrast,reference,n,positive,estimate,unit,ci_low,ci_high,p_raw,min_cell
+RemovedTeeth,train,available,crude,1 to 5,None of them,272386,24561,2.2516605276142876,OR,2.1783492587819135,2.3274390510047382,0.0,3871
+RemovedTeeth,train,available,crude,"6 or more, but not all",None of them,272386,24561,4.674427686245414,OR,4.4999767965114925,4.855641524835549,0.0,3871
+RemovedTeeth,train,available,crude,All,None of them,272386,24561,6.513161385599581,OR,6.235815757131218,6.802842304369386,0.0,3871
+RemovedTeeth,train,available,AgeCategory+Sex,1 to 5,None of them,272386,24561,1.4862339876456978,OR,1.435989656794441,1.5382363344901377,6.486591604318084e-113,0
+RemovedTeeth,train,available,AgeCategory+Sex,"6 or more, but not all",None of them,272386,24561,2.4965063409194745,OR,2.39870244482817,2.598298060557323,0.0,0
+RemovedTeeth,train,available,AgeCategory+Sex,All,None of them,272386,24561,3.1993266724493443,OR,3.0562489830937016,3.3491025154255167,0.0,0
+RemovedTeeth,train,available,AgeCategory+Sex+SmokerStatus+HadDiabetes,1 to 5,None of them,272386,24561,1.3584663189349708,OR,1.3118926438609106,1.4066934122365473,2.1603165449117525e-66,0
+RemovedTeeth,train,available,AgeCategory+Sex+SmokerStatus+HadDiabetes,"6 or more, but not all",None of them,272386,24561,1.9836924864103742,OR,1.9031254468391177,2.067670256407235,5.495321238766842e-230,0
+RemovedTeeth,train,available,AgeCategory+Sex+SmokerStatus+HadDiabetes,All,None of them,272386,24561,2.392807955721226,OR,2.280248031953861,2.5109241769882362,7.123368072331511e-276,0

@@ -1,5 +1,11 @@
 # Nguyễn Tiến Hưởng — EDA và kiểm định thống kê
 
+## Đợt mở rộng 1.2 · ưu tiên hiện hành
+
+Hưởng · B6 — sàng lọc 703 cặp và 8.436 bộ ba, xếp hạng theo chênh lệch so với tập con, BH, CI, phân tầng, tương tác và biểu đồ. Xem [quy trình](ke-hoach-du-an.md) và thư mục outputs/research. Tiếp tục báo cáo theo kế hoạch 1.2.1. Tạm dừng slide và ZIP.
+
+**Trước mỗi phiên**, đọc kỹ toàn bộ [kế hoạch dự án](ke-hoach-du-an.md), kiểm tra nhật ký mục 12 rồi thực hiện phần B theo mục 5.
+
 Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
 
 **Phần thống kê trả lời hai câu hỏi** “chênh lệch lớn bao nhiêu” và “sau khi xét tuổi, giới thì liên hệ còn như thế nào”. Nhận bảng khảo sát và tập chia từ Hoan. Phụ trách `src/analysis/`, `outputs/analysis/` và `reports/sections/statistics.md`. [Quy ước chung](../AGENTS.md)
@@ -7,7 +13,7 @@
 | Tuần | Công việc theo thứ tự | Đầu ra và người nhận | Tự nghiệm thu |
 |---|---|---|---|
 | **1** | Đọc từ điển, xác định biến số, thứ bậc và danh mục. Chốt trước ba giả thuyết, nhóm tham chiếu, phép thử và bảng dự kiến. Thống nhất với Hoan quy tắc mẫu số và dữ liệu thiếu. | Dàn ý EDA và danh sách giả thuyết trong phần báo cáo. Gửi Đức mẫu bảng tỷ lệ để dựng giao diện. | Viết được H0, biến giải thích, biến kết quả và tập phân tích cho từng câu hỏi trước khi nhìn kết quả. |
-| **2** | Trên train tự nhiên, vẽ mức thiếu và phân bố một biến. Tính tỷ lệ theo tuổi, hút thuốc. So sánh hút thuốc trong từng nhóm tuổi. Chạy kiểm định thô và mô tả độ lớn liên hệ. | `outputs/analysis/group_rates.csv`, hình EDA và bản thô `outputs/analysis/effects.csv` cho Đức, Hoan. | Mỗi nhóm có n, số dương, tỷ lệ, số bị thiếu. Các nhóm loại trừ nhau cộng đúng tổng tương ứng. Trục tuổi có thứ tự thật. |
+| **2** | Trên train tự nhiên, vẽ mức thiếu và phân bố một biến. Quét 38 biến, báo V và q BH. Phân tầng theo tuổi, so sánh bệnh đi kèm, mất răng, vận động và sức khỏe thể chất × tinh thần. Xem [bản đồ phát hiện](phat-hien-du-lieu.md). Chạy kiểm định thô và mô tả độ lớn liên hệ. | `outputs/analysis/group_rates.csv`, hình EDA và bản thô `outputs/analysis/effects.csv` cho Đức, Hoan. | Mỗi nhóm có n, số dương, tỷ lệ, số bị thiếu. Các nhóm loại trừ nhau cộng đúng tổng tương ứng. Trục tuổi có thứ tự thật. |
 | **3** | Fit hồi quy Logistic cho suy luận, tách khỏi mô hình dự đoán của Hưng. Ước lượng OR hiệu chỉnh theo nhóm tuổi và giới, kiểm tra ô ít quan sát và hiện tượng mô hình không hội tụ. Cùng Hoan đối chiếu một OR trên mẫu đủ cả 40 trường. | Bảng OR thô/hiệu chỉnh có CI 95%, n, tham chiếu và tập dùng. Chọn một so sánh để vẽ forest plot và một tương quan thô thay đổi sau hiệu chỉnh nếu có. | So sánh OR thô và hiệu chỉnh trên cùng tập dòng cho từng câu hỏi. Phân biệt odds với xác suất. Ghi rõ kết quả nhạy với lựa chọn mẫu nếu quan sát thấy. |
 | **4** | Viết kết quả theo câu hỏi, mỗi kết luận đi với một bảng hoặc hình. Kiểm lại hai bộ lọc dashboard cùng Đức, chuẩn bị giải thích một kết quả quan trọng và một giới hạn. | `reports/sections/statistics.md` và các hình đã chọn cho Hoan. | Có ít nhất một kết luận kèm cỡ hiệu ứng, CI, mẫu số và ý nghĩa thực tế trong mẫu. |
 

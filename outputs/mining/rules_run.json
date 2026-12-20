@@ -1,0 +1,46 @@
+{
+  "command": "python -m src.mining.rules",
+  "git": "834b0fafd8124af5e875ff42883bc4473e2e8865",
+  "dirty": true,
+  "code": {
+    "common.py": "c5b001ba4d929a2256409ec43ed83a9f60007968953c1ce932da73a6a246d243",
+    "rules.py": "b2646fda69b21d8be4ae8537aacfcebad914b1f59a23ce48d3b48b6487bfcb06"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-19T18:05:55.098912+00:00",
+  "sets": {
+    "train": 308077,
+    "validation": 66017
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "algorithm_comparison.csv",
+    "apriori.csv",
+    "centers.joblib",
+    "cluster_age.csv",
+    "cluster_meta.json",
+    "cluster_search.csv",
+    "clusters.csv",
+    "fpgrowth.csv",
+    "rules.csv",
+    "selection.csv"
+  ],
+  "min_support": 0.005,
+  "max_len": 3,
+  "selection": "top five positive delta, hits, name + strongest singleton",
+  "runs": 1
+}

@@ -1,0 +1,56 @@
+{
+  "command": "python -m src.modeling.evaluate",
+  "git": "834b0fafd8124af5e875ff42883bc4473e2e8865",
+  "dirty": true,
+  "code": {
+    "common.py": "c5b001ba4d929a2256409ec43ed83a9f60007968953c1ce932da73a6a246d243",
+    "evaluate.py": "e5f5fd62408c0a121b73891ec7aae4ee9ac68e5408de70fae22263c5648e60bc"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-19T18:07:14.169760+00:00",
+  "sets": {
+    "test": 66017
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "cv.csv",
+    "errors.csv",
+    "metrics.csv",
+    "model_meta.json",
+    "pipeline.joblib",
+    "pr.csv",
+    "preflight.json"
+  ],
+  "model_hash": "de8e54956d9365d0584badde8d8f478a06f7587cc1b38043d26e0ea38aff10ad",
+  "metrics": {
+    "n": 66017,
+    "positive": 5962,
+    "prior": 0.09031007164821182,
+    "threshold": 0.08949624743313683,
+    "AP": 0.2680873543167044,
+    "roc_auc": 0.7980572278721024,
+    "precision": 0.18872656343298436,
+    "recall": 0.7952029520295203,
+    "F1": 0.30505420969661873,
+    "F2": 0.4840817660152341,
+    "TP": 4741,
+    "FP": 20380,
+    "TN": 39675,
+    "FN": 1221
+  },
+  "argument": "--final"
+}

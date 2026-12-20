@@ -1,5 +1,11 @@
 # Đỗ Duy Hưng — Huấn luyện và đánh giá mô hình
 
+## Đợt mở rộng 1.2 · ưu tiên hiện hành
+
+Hưng · D6 — chạy E0–E10, so sánh bảy thuật toán trên cùng fold, chọn biến trong fold và đo tổn thất khi bỏ nhóm. Xem [quy trình](ke-hoach-du-an.md) và thư mục outputs/research. Tiếp tục báo cáo theo kế hoạch 1.2.1. Tạm dừng slide và ZIP.
+
+**Trước mỗi phiên**, đọc kỹ toàn bộ [kế hoạch dự án](ke-hoach-du-an.md), kiểm tra nhật ký mục 12 rồi thực hiện phần D theo mục 7.
+
 Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
 
 **Kết quả cần giao** là một pipeline nhận tám trường khảo sát thô và trả về điểm cho lớp có tiền sử bệnh tim. Nhận tập chia cùng hợp đồng dữ liệu từ Hoan. Phụ trách `src/modeling/`, `outputs/modeling/` và `reports/sections/modeling.md`. [Quy ước chung và tám đầu vào](../AGENTS.md)

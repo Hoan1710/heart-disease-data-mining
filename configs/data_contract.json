@@ -536,7 +536,7 @@
   "duplicate_policy": "Retain identical survey responses, no respondent identifier is available.",
   "preprocessing": "No imputation, scaling, resampling or outlier deletion at this stage.",
   "versions": {
-    "python": "3.13.7",
+    "python": "3.13.9",
     "pandas": "2.3.3",
     "numpy": "2.3.3",
     "scikit-learn": "1.8.0",

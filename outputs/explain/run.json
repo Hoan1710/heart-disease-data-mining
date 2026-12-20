@@ -1,0 +1,52 @@
+{
+  "command": "python -m src.explain.explain",
+  "git": "834b0fafd8124af5e875ff42883bc4473e2e8865",
+  "dirty": true,
+  "code": {
+    "common.py": "c5b001ba4d929a2256409ec43ed83a9f60007968953c1ce932da73a6a246d243",
+    "explain.py": "7924936c681672e985c0727cf33cb380d2959494387e737b01d263b1e78ede74"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-19T18:03:58.907767+00:00",
+  "sets": {
+    "validation": 500
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "examples.json",
+    "global.csv",
+    "smoking_shap.csv"
+  ],
+  "model_hash": "de8e54956d9365d0584badde8d8f478a06f7587cc1b38043d26e0ea38aff10ad",
+  "unit": "score",
+  "base": 0.09033991502124465,
+  "method": "TreeExplainer",
+  "positive": 44,
+  "missing": {
+    "AgeCategory": 0.024,
+    "Sex": 0.0,
+    "BMI": 0.112,
+    "SmokerStatus": 0.072,
+    "PhysicalActivities": 0.004,
+    "SleepHours": 0.014,
+    "HadDiabetes": 0.0,
+    "AlcoholDrinkers": 0.112
+  },
+  "max_error": 2.220446049250313e-15,
+  "failed": 0,
+  "selection": "complete 8 inputs each side nearest Q25/Q75"
+}

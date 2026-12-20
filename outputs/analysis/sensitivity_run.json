@@ -1,0 +1,48 @@
+{
+  "command": "python -m src.analysis.sensitivity",
+  "git": "834b0fafd8124af5e875ff42883bc4473e2e8865",
+  "dirty": true,
+  "code": {
+    "common.py": "c5b001ba4d929a2256409ec43ed83a9f60007968953c1ce932da73a6a246d243",
+    "sensitivity.py": "9d85db751b254bad7807495ec38f145bac8eeb5cc809c8f901454df31fa39f9b"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-19T18:02:56.956493+00:00",
+  "sets": {
+    "validation": 66017
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "activity.csv",
+    "age_smoking.csv",
+    "age_three.csv",
+    "alcohol.csv",
+    "effects.csv",
+    "group_rates.csv",
+    "numeric.csv",
+    "sensitivity.csv",
+    "sensitivity_train.csv",
+    "sensitivity_validation.csv",
+    "smoking.csv",
+    "statistics_run.json",
+    "strata_available.csv",
+    "strata_complete.csv",
+    "tests.csv"
+  ],
+  "model_hash": "de8e54956d9365d0584badde8d8f478a06f7587cc1b38043d26e0ea38aff10ad",
+  "subset": "is_complete_case"
+}

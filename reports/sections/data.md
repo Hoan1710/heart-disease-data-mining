@@ -62,10 +62,26 @@ Các cờ IQR dùng phân bố toàn nguồn để kiểm kê. Giá trị nguồ
 
 Có 302 phản hồi thuộc 145 nhóm giống hệt nhau trên cả 40 trường, tương đương 157 dòng dư nếu chỉ giữ một dòng mỗi nhóm. Giữ các dòng theo quy ước dự án vì nguồn thiếu mã người trả lời. Tập chia đảm bảo các ID rời nhau. Các hồ sơ có cùng giá trị có thể thuộc nhiều tập, vì vậy sự độc lập theo người trả lời chưa thể xác nhận từ CSV này.
 
-## Tái tạo và tiến độ bàn giao
+![Mức thiếu](../../outputs/analysis/missing.png)
+
+## Tái tạo
 
 Chạy `python src/data/prepare.py` từ gốc dự án với các phiên bản trong `requirements.txt`. SHA-256 hai tệp nguồn, quy tắc nhãn, cách tạo ID và danh sách tám đặc trưng được ghi trong `configs/data_contract.json`. Script xác nhận bản đầy đủ và đọc lại Parquet trước khi công bố đầu ra. Các tệp CSV tổng hợp nhỏ có thể đưa vào Git, còn hai CSV nguồn, Parquet và bảng ID–split được tái tạo cục bộ.
 
-- Đã thực hiện phần chuẩn bị tuần 1, tạo đầy đủ tệp bàn giao, kiểm kê tuần 2 và cung cấp một hồ sơ mẫu cho giao diện.
-- Mốc tuần 3 cần ước lượng thống kê của Hưởng và pipeline đã khóa của Hưng để đối chiếu độ nhạy trên nhóm đủ 40 trường.
-- Mốc tuần 4 cần các lệnh chạy và kết quả của các thành viên để kiểm tra tích hợp báo cáo, slide và dashboard.
+Các bảng đối chiếu nằm tại `outputs/analysis/sensitivity.csv` và `outputs/analysis/smoking.csv`.
+
+![Hai cách phân loại phản hồi](../../outputs/analysis/flow.png)
+
+## Các mẫu dùng trong báo cáo
+
+| Phân tích | Phản hồi | Cách sử dụng |
+|---|---:|---|
+| Khảo sát nguồn | 445.132 | Kiểm tra thiếu và tính nhãn |
+| Tìm kiếm tổ hợp | 215.653 | Chọn mức kết hợp trên một phần train |
+| Đối chiếu nội bộ | 92.424 | Kiểm tra nhóm đã chọn trên phần train còn lại |
+| So sánh bảy thuật toán | 60.000 | Mẫu phân tầng lấy từ train |
+| Đối chứng quy mô lớn | 308.077 | Dự đoán ngoài fold trên toàn train |
+| Validation | 66.017 | Chọn mô hình tám biến, ngưỡng và kiểm tra luật |
+| Test | 66.017 | Đánh giá đã khóa của mô hình tám biến |
+
+Các dòng trong bảng mô tả mục đích sử dụng, có phần chồng lấn nên không cộng thành tổng khảo sát. Với từng phép phân tích mô tả, mẫu số còn phụ thuộc vào việc người tham gia có trả lời đủ các câu hỏi liên quan hay không. Tất cả tỷ lệ dưới đây là tỷ lệ trong mẫu.

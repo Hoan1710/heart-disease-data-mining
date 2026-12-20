@@ -1,0 +1,60 @@
+[
+  {
+    "features": {
+      "AgeCategory": "Age 25 to 29",
+      "Sex": "Male",
+      "BMI": 37.97,
+      "SmokerStatus": "Former smoker",
+      "PhysicalActivities": "Yes",
+      "SleepHours": 7.0,
+      "HadDiabetes": "No",
+      "AlcoholDrinkers": "Yes"
+    },
+    "base": 0.09033991502124465,
+    "unit": "score",
+    "values": {
+      "AgeCategory": -0.06544754098905527,
+      "Sex": 0.014953983903944913,
+      "BMI": 0.007180935529433312,
+      "SmokerStatus": 0.020426547597505243,
+      "PhysicalActivities": -0.008048164587520711,
+      "SleepHours": -0.002784203798608944,
+      "HadDiabetes": -0.02026461104596691,
+      "AlcoholDrinkers": -0.011266252259743672
+    },
+    "total": 0.02509060937123315,
+    "score": 0.02509060937123315,
+    "threshold": 0.08949624743313683,
+    "prediction": 0,
+    "model_hash": "de8e54956d9365d0584badde8d8f478a06f7587cc1b38043d26e0ea38aff10ad"
+  },
+  {
+    "features": {
+      "AgeCategory": "Age 50 to 54",
+      "Sex": "Male",
+      "BMI": 32.08,
+      "SmokerStatus": "Never smoked",
+      "PhysicalActivities": "Yes",
+      "SleepHours": 6.0,
+      "HadDiabetes": "Yes",
+      "AlcoholDrinkers": "No"
+    },
+    "base": 0.09033991502124465,
+    "unit": "score",
+    "values": {
+      "AgeCategory": -0.045506986688169604,
+      "Sex": 0.02329265629659314,
+      "BMI": 0.0008370740546297862,
+      "SmokerStatus": -0.025164100847349855,
+      "PhysicalActivities": -0.014862342115547458,
+      "SleepHours": -0.003022458601520808,
+      "HadDiabetes": 0.09293440143819783,
+      "AlcoholDrinkers": 0.01326288028396169
+    },
+    "total": 0.13211103884203898,
+    "score": 0.13211103884203898,
+    "threshold": 0.08949624743313683,
+    "prediction": 1,
+    "model_hash": "de8e54956d9365d0584badde8d8f478a06f7587cc1b38043d26e0ea38aff10ad"
+  }
+]

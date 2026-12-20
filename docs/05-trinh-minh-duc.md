@@ -1,5 +1,11 @@
 # Trịnh Minh Đức — SHAP và dashboard
 
+## Đợt mở rộng 1.2 · ưu tiên hiện hành
+
+Minh Đức · E6 — đối chiếu SHAP, hoán vị và hệ số, tích hợp các bảng và hình mới lên dashboard, kiểm thử bộ lọc. Xem [quy trình](ke-hoach-du-an.md) và thư mục outputs/research. Tiếp tục báo cáo theo kế hoạch 1.2.1. Tạm dừng slide và ZIP.
+
+**Trước mỗi phiên**, đọc kỹ toàn bộ [kế hoạch dự án](ke-hoach-du-an.md), kiểm tra nhật ký mục 12 rồi thực hiện phần E theo mục 8.
+
 Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
 
 **Kết quả cần giao** là dashboard tiếng Việt chạy cục bộ, cho phép người xem lần theo một kết quả từ bảng khảo sát đến luật/cụm, rồi thử giải thích điểm của một hồ sơ. Phụ trách `src/explain/`, `outputs/explain/`, `app/` và `reports/sections/dashboard.md`. [Danh sách tệp đầu vào và người phụ trách](../AGENTS.md)

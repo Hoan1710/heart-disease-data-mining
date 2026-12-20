@@ -1,10 +1,16 @@
 # Nguyễn Tiến Hoan — Dữ liệu và tích hợp
 
+## Đợt mở rộng 1.2 · ưu tiên hiện hành
+
+Hoan · A6 — kiểm tra 38 biến, liên hệ giữa thiếu dữ liệu và nhãn, đối chiếu mẫu số, hash, kiểm thử tích hợp. Xem [quy trình](ke-hoach-du-an.md) và thư mục outputs/research. Tiếp tục báo cáo theo kế hoạch 1.2.1. Tạm dừng slide và ZIP.
+
+**Trước mỗi phiên**, đọc kỹ toàn bộ [kế hoạch dự án](ke-hoach-du-an.md), kiểm tra nhật ký mục 12 rồi thực hiện phần A theo mục 4.
+
 Đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”**.
 
 **Hoan bàn giao dữ liệu và cách tái tạo kết quả** để cả nhóm truy được từ mỗi bảng kết quả về đúng phản hồi khảo sát và cách tạo nhãn. Phụ trách `src/data/`, `data/`, `configs/`, phần hướng dẫn chạy và bản báo cáo tổng hợp. [Quy ước chung](../AGENTS.md) · [Từ điển 40 cột](tu-dien-du-lieu.md)
 
-Đã triển khai phần chuẩn bị dữ liệu tuần 1 và kiểm kê mô tả tuần 2 bằng `src/data/prepare.py`. Xem [kết quả bàn giao](../reports/sections/data.md) và [hướng dẫn tái tạo](../README.md). Các mốc đối chiếu mô hình, thống kê và tích hợp cuối kỳ sẽ tiếp tục khi có kết quả của các thành viên phụ trách.
+Đã triển khai phần chuẩn bị dữ liệu tuần 1 và kiểm kê mô tả tuần 2 bằng `src/data/prepare.py`. Xem [kết quả bàn giao](../reports/sections/data.md) và [hướng dẫn tái tạo](../README.md). Đã tổng hợp đối chiếu thống kê và mô hình trong [báo cáo](../reports/report.md).
 
 | Tuần | Công việc theo thứ tự | Đầu ra và người nhận | Tự nghiệm thu |
 |---|---|---|---|

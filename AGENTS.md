@@ -1,5 +1,21 @@
 # Hướng dẫn dự án phân tích bệnh tim
 
+## Đợt mở rộng 1.2 · ưu tiên so với lịch và tiêu chí cũ
+
+Giữ nguyên tên đề tài. Theo cập nhật 1.2.1, tiếp tục báo cáo PDF và Markdown với kết quả 1.2. Vẫn tạm dừng slide và ZIP. Tám biến chỉ ràng buộc demo và mô hình đã khóa. Khám phá đủ 38 trường ngoài hai cột tạo nhãn. Không mở lại test. Lưu riêng kết quả trong `outputs/research/`. Không chọn phát hiện theo kỳ vọng hoặc ép đủ số kết quả có ý nghĩa.
+
+- Hoan · A6 — kiểm tra 38 biến, liên hệ giữa thiếu dữ liệu và nhãn, đối chiếu mẫu số, hash, kiểm thử tích hợp.
+- Hưởng · B6 — sàng lọc 703 cặp và 8.436 bộ ba, xếp hạng theo chênh lệch so với tập con, BH, CI, phân tầng, tương tác và biểu đồ.
+- Đức Anh · C6 — khai phá nhóm con, so sánh ba thuật toán phân cụm trên cùng mẫu, kiểm độ ổn định, mô tả nhãn sau khi fit.
+- Hưng · D6 — chạy E0–E10, so sánh bảy thuật toán trên cùng fold, chọn biến trong fold và đo tổn thất khi bỏ nhóm.
+- Minh Đức · E6 — đối chiếu SHAP, hoán vị và hệ số, tích hợp các bảng và hình mới lên dashboard, kiểm thử bộ lọc.
+
+Dùng toàn train cho sàng lọc mô tả. Chia nội bộ để đối chiếu nhóm con, ghi rõ train từng được xem. Dùng mẫu phân tầng 60.000 dòng train seed 42 cho ML, ba fold ngoài giống nhau. E0 prior, E1 tuổi và giới, E2 tám biến, E3 đủ 38, E4 hạn chế biến có thể phản ánh chăm sóc sau chẩn đoán, E5 MI, E6 L1, E7 loại đệ quy CV, E8 SHAP, E9 tương tác, E10 bỏ từng nhóm. Dùng AP ngoài fold làm chính, ROC-AUC và Brier bổ sung. So sánh cả mô hình yếu hơn. Kết quả mới chỉ dùng nghiên cứu trong mẫu.
+
+## Bắt buộc trước mọi công việc trong repo
+
+Đọc kỹ toàn bộ [kế hoạch dự án](docs/ke-hoach-du-an.md) bản hiện tại trước khi làm bất kỳ việc nào, kể cả tiếp tục phiên cũ, sửa tài liệu, chạy thử, review và bàn giao. Đọc lại sau khi đổi nhánh hoặc kế hoạch thay đổi. Không dùng bản tóm tắt thay cho tệp gốc. Làm theo mục 0, đối chiếu nhật ký mục 12 và phiếu thành viên liên quan. Nếu thiếu tệp, tìm lại đúng bản trong Git trước khi triển khai công việc phụ thuộc. Khi thay đổi dự án, cập nhật bằng chứng và phần còn lại trong nhật ký.
+
 Nhóm thực hiện đề tài **“Phân tích các yếu tố liên quan và nhận diện tiền sử bệnh tim tự báo cáo bằng khai phá dữ liệu và học máy trên bộ dữ liệu BRFSS 2022”** cho môn Khai phá và phân tích dữ liệu.
 
 Nhóm dùng BRFSS 2022 để trả lời ba câu hỏi. Những đặc điểm nào liên quan đến tiền sử bệnh tim trong mẫu khảo sát? Những tổ hợp đặc điểm và nhóm hồ sơ nào xuất hiện trong dữ liệu? Từ tám thông tin dễ cung cấp, mô hình phân biệt người tự báo cáo có tiền sử bệnh tim tốt đến đâu?
@@ -35,11 +51,13 @@ Mẫu có nhãn gồm **440.111 phản hồi, 9,03% dương tính**. Tỷ lệ n
 
 ## 3. Chín bước và tiêu chí hoàn thành
 
+**Trọng tâm là phát hiện từ dữ liệu.** Chọn 3–5 câu hỏi xuyên suốt báo cáo và dashboard. Mỗi phát hiện cần có số liệu ban đầu, cách kiểm tra giải thích khác, độ lớn chênh lệch, giới hạn và lệnh tái tạo. Xem [bản đồ phát hiện và các đối chứng](docs/phat-hien-du-lieu.md). Giữ cả kết quả trái kỳ vọng và phân biệt phân tích khám phá với giả thuyết đã chốt trước.
+
 | Bước | Việc cần làm | Dấu hiệu hoàn thành |
 |---|---|---|
 | 01 · Hiểu dữ liệu | Kiểm tra đơn vị quan sát, nguồn, 40 cột, đơn vị đo, thời điểm câu hỏi, giá trị thiếu và phân bố nhãn. | [Từ điển 40 thuộc tính](docs/tu-dien-du-lieu.md) đi cùng bảng kiểm kê từng cột và đối chiếu số dòng ở mục 1. |
 | 02 · Tiền xử lý | Gắn ID theo dòng nguồn, tạo nhãn, lập danh sách biến, chia tập. Tách cách xử lý thiếu cho EDA, khai phá và ML. | Tái tạo được tập chia. Biết bao nhiêu dòng bị loại và vì sao. Các phép học từ dữ liệu chỉ được fit bằng phần train tương ứng. |
-| 03 · EDA | Xem phân bố và mức thiếu của từng biến. Tính số ca, tỷ lệ theo tuổi hoặc mức hút thuốc. So sánh các mức hút thuốc trong từng nhóm tuổi, kèm số quan sát. | Mỗi hình có câu hỏi, đơn vị, mẫu số và một nhận xét bằng lời. |
+| 03 · EDA | Xem phân bố và mức thiếu của từng biến. Khảo sát 38 biến ngoài hai cột tạo nhãn. Tách tuổi và giới, so sánh bệnh đi kèm, sức khỏe tự đánh giá, hạn chế chức năng và những liên hệ thay đổi sau chuẩn hóa. | Mỗi hình có câu hỏi, đơn vị, mẫu số và một nhận xét bằng lời. |
 | 04 · Thống kê | Đăng ký trước giả thuyết, kiểm định liên hệ, đo độ lớn và ước lượng odds ratio (OR) thô/hiệu chỉnh. | Có nhóm tham chiếu, CI 95%, cách xử lý nhiều phép thử, số dòng thực tế và hạn chế khảo sát. |
 | 05 · Luật kết hợp | Chạy Apriori và FP-Growth trên cùng tập giao dịch và ngưỡng. Tìm luật có vế phải là `heart_history=1`. | So sánh kết quả và thời gian. Luật được chọn có số người thỏa vế trái, số ca, support, confidence, lift và kết quả kiểm tra lại. |
 | 06 · Phân cụm | Tìm các nhóm dựa trên tuổi, hành vi và sức khỏe. Khóa cấu hình trước khi đối chiếu nhãn. | Có kích thước, đặc trưng nổi bật, độ ổn định và tỷ lệ tiền sử tính sau khi tạo cụm. |
@@ -80,11 +98,13 @@ Tuần 1 bắt đầu từ buổi khởi động của nhóm. Các mốc dưới
 
 ## 6. Khung thư mục
 
+Các bài báo và nguồn dữ liệu dùng để trích dẫn trong báo cáo, slide được tập hợp tại [Tài liệu tham khảo](docs/tai-lieu-tham-khao.md).
+
 ```text
 heart-disease-data-mining/
 ├── AGENTS.md
 ├── README.md                       # Hoan cập nhật cách chạy khi có mã thực nghiệm
-├── docs/                           # Năm kế hoạch cá nhân và từ điển 40 cột
+├── docs/                           # Kế hoạch cá nhân, từ điển dữ liệu, tài liệu tham khảo
 ├── configs/                        # Quy ước dữ liệu và tập biến chung
 ├── data/
 │   ├── raw/                        # Hai CSV nguồn Kaggle
