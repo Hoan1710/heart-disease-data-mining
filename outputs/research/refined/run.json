@@ -1,0 +1,61 @@
+{
+  "command": "python -m src.research.refined_all",
+  "git": "f6b64f26a411c9313003a9d88c77985b9e9a3c5c",
+  "dirty": true,
+  "code": {
+    "common.py": "293da7da29b614282d1973cdcee880b3e49ff6397684b72c39e02b62b9cf190b",
+    "refined_all.py": "71a4b7ddb69b319199f30e8c1774d4083be9cfd2b9e53e140094cea6fceb25bf",
+    "refined_eda.py": "372f0d8b1f8f259bbfe5d83570215a24fc09b52f883efef8bf78b6ad60ee7b71",
+    "refined_rules.py": "9436cfa8bba4cf435d68f63dbafe46544bea07092eea7f9f9151851dff922d0b",
+    "refined_clusters.py": "8e05c88716201dda325d501b21220698c826a2de8071b6c2e6c1983ba7b11576",
+    "refined_eval.py": "46cdb71ddca4107aa4b5c02c8c1f1756637f7e5349d75d3ecbd6e5ed0d64663f"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-22T12:47:38.298547+00:00",
+  "elapsed_seconds": 180.46,
+  "sets": {
+    "train": 308077,
+    "train_60k": 60000,
+    "train_internal_check": 92424
+  },
+  "python": "3.13.2",
+  "versions": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.10.0",
+    "mlxtend": "0.25.0",
+    "shap": "0.54.1",
+    "streamlit": "not-installed",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "27.0.0",
+    "reportlab": "5.1.3",
+    "pypdf": "7.4.2",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    "bmi_stratified.csv",
+    "bmi_who_4band_or.csv",
+    "clustering_ablation.csv",
+    "clustering_c6_comparison.csv",
+    "clustering_outlier_diagnostics.csv",
+    "clustering_posthoc_or.csv",
+    "combos_b6_ch44.csv",
+    "fig01_bmi_and_missing_audit.png",
+    "fig02_rules_pareto_ch44.png",
+    "fig03_clustering_profiles_and_or.png",
+    "fig04_outlier_diagnostics.png",
+    "fig05_learning_curve_and_ros.png",
+    "fig06_subgroup_shap_young_fn.png",
+    "learning_curve_logistic.csv",
+    "missing_median_audit.csv",
+    "pipeline_manifest.json",
+    "ros_leakage_logistic.csv",
+    "rules_c3_ch44.csv",
+    "subgroup_metrics_oof.csv",
+    "subgroup_shap_and_young_fn.csv"
+  ]
+}

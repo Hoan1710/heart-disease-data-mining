@@ -1,0 +1,162 @@
+{
+  "pipeline": "src.research.refined_all (CRISP-DM, train-only)",
+  "total_elapsed_seconds": 180.46,
+  "seeds": {
+    "c6": [
+      42,
+      21,
+      84
+    ],
+    "c4": [
+      21,
+      42,
+      84
+    ],
+    "split_60k_and_cv": 42
+  },
+  "data_scope": "BRFSS 2022 train split only (308.077 rows, 27.826 positive = 9.03%). Test split untouched.",
+  "notes": {
+    "conviction_math_note": "Khi cố định vế phải heart_history=1, Conviction = (1 - P(Y)) / (1 - conf) là hàm đồng biến hoàn toàn với Lift (Spearman rho = 1,0000), nên được lược bỏ khỏi các bảng xếp hạng chính.",
+    "div_sqrt2_correction_note": "Ở C4, việc chia cột one-hot cho sqrt(2) làm tăng lệch tỷ trọng khối biến số từ 75,5% lên 86,0% nên không được sử dụng."
+  },
+  "steps": [
+    {
+      "module": "refined_eda",
+      "elapsed_seconds": 24.97,
+      "drop_complete_case_num6": {
+        "n_total": 60000,
+        "n_complete_num6": 51240,
+        "n_dropped": 8760,
+        "pct_dropped": 14.6,
+        "prior_complete_pct": 9.117876658860267,
+        "prior_dropped_pct": 8.527397260273972,
+        "e2_ap_median": 0.26451435609555596,
+        "e2_ap_delta_mean_vs_median": -1.3461870639219775e-05,
+        "e3_ap_median": 0.3687392196760667,
+        "e3_ap_delta_mean_vs_median": -1.2393477709593537e-05
+      },
+      "outputs": [
+        "bmi_stratified.csv",
+        "bmi_who_4band_or.csv",
+        "missing_median_audit.csv",
+        "fig01_bmi_and_missing_audit.png"
+      ]
+    },
+    {
+      "module": "refined_rules",
+      "elapsed_seconds": 1.6,
+      "c3_stats": {
+        "n_rules": 39,
+        "n_singleton": 7,
+        "n_pair_total": 32,
+        "n_pair_non_redundant_delta_gt0": 13,
+        "n_pair_redundant_delta_le0": 19,
+        "pct_redundant_among_pairs": 59.375,
+        "n_selected_c3": 6,
+        "n_pareto": 3,
+        "rho_lift_monotonic_check": 1.0
+      },
+      "b6_stats": {
+        "N_internal_check": 92424,
+        "n_Y_internal_check": 8348,
+        "prior_internal_check_pct": 9.032285986323899,
+        "n_combos": 40,
+        "n_sig_pos": 37,
+        "n_pareto": 7,
+        "rho_lift_monotonic_check": 1.0,
+        "rho_lift_leverage": 0.15590994371482178,
+        "rho_lift_jaccard": -0.006754221388367731,
+        "top_lift_rule": "HadStroke=Yes & HadKidneyDisease=Yes",
+        "top_lift_val": 5.80124722186369,
+        "top_leverage_rule": "PhysicalActivities=No & ChestScan=Yes",
+        "top_leverage_excess_cases": 1230.1004933783433
+      },
+      "outputs": [
+        "rules_c3_ch44.csv",
+        "combos_b6_ch44.csv",
+        "fig02_rules_pareto_ch44.png"
+      ]
+    },
+    {
+      "module": "refined_clusters",
+      "elapsed_seconds": 64.47,
+      "hopkins": {
+        "base_24": {
+          "hopkins_mean": 0.6918591707463311,
+          "hopkins_std": 0.004232957539950797,
+          "m": 150,
+          "n_dims": 102
+        },
+        "filt_035": {
+          "hopkins_mean": 0.7072096474678269,
+          "hopkins_std": 0.0050150379016579965,
+          "m": 150,
+          "n_dims": 87
+        }
+      },
+      "cramers_v_035_dropped": [
+        "DifficultyWalking",
+        "DifficultyErrands",
+        "MentalHealthDays",
+        "HadArthritis"
+      ],
+      "outputs": [
+        "clustering_c6_comparison.csv",
+        "clustering_ablation.csv",
+        "clustering_posthoc_or.csv",
+        "clustering_outlier_diagnostics.csv",
+        "fig03_clustering_profiles_and_or.png",
+        "fig04_outlier_diagnostics.png"
+      ]
+    },
+    {
+      "module": "refined_eval",
+      "elapsed_seconds": 89.34,
+      "shap_version": "0.54.1",
+      "young_18_44_rescue": {
+        "n_young_total": 18179,
+        "n_young_pos": 278,
+        "e2_log_recall_pct": 3.597122302158273,
+        "e2_rf_recall_pct": 22.302158273381295,
+        "e3_log_recall_pct": 21.942446043165468,
+        "e2_log_fn": 268,
+        "e2_log_fn_rescued_by_e3": 53,
+        "e2_log_fn_rescue_pct": 19.776119402985074,
+        "e2_rf_fn": 216,
+        "e2_rf_fn_rescued_by_e3": 27,
+        "e2_rf_fn_rescue_pct": 12.5
+      },
+      "outputs": [
+        "learning_curve_logistic.csv",
+        "ros_leakage_logistic.csv",
+        "subgroup_metrics_oof.csv",
+        "subgroup_shap_and_young_fn.csv",
+        "fig05_learning_curve_and_ros.png",
+        "fig06_subgroup_shap_young_fn.png"
+      ]
+    }
+  ],
+  "verified_csvs": [
+    "bmi_stratified.csv",
+    "bmi_who_4band_or.csv",
+    "missing_median_audit.csv",
+    "rules_c3_ch44.csv",
+    "combos_b6_ch44.csv",
+    "clustering_c6_comparison.csv",
+    "clustering_ablation.csv",
+    "clustering_posthoc_or.csv",
+    "clustering_outlier_diagnostics.csv",
+    "learning_curve_logistic.csv",
+    "ros_leakage_logistic.csv",
+    "subgroup_metrics_oof.csv",
+    "subgroup_shap_and_young_fn.csv"
+  ],
+  "verified_pngs": [
+    "fig01_bmi_and_missing_audit.png",
+    "fig02_rules_pareto_ch44.png",
+    "fig03_clustering_profiles_and_or.png",
+    "fig04_outlier_diagnostics.png",
+    "fig05_learning_curve_and_ros.png",
+    "fig06_subgroup_shap_young_fn.png"
+  ]
+}
