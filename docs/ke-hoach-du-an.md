@@ -434,3 +434,11 @@ Git cơ sở 834b0fa, có sửa cục bộ. Giữ hash dữ liệu và pipeline 
 ### 20/12/2026 · 1.2.1 · Hoan và nhóm · Báo cáo
 
 Theo yêu cầu mới, tiếp tục báo cáo sau giai đoạn tạm dừng ở bản 1.2. Chỉ dựng lại reports/report.md và reports/report.pdf bằng python -m src.publish từ các bảng có sẵn sau kiểm tra src.research.verify. Bổ sung nhóm con, tương tác, phân cụm, chọn biến, so thuật toán, độ nhạy toàn train và SHAP tuyến tính. Giữ nguyên D3, không chạy lại test. Slide và ZIP không thuộc đợt cập nhật này.
+
+#### 20/12/2026 · B6 · Heatmap liên hệ
+
+Chạy `python -m src.analysis.heatmaps` trên 308.077 dòng train, chia khoảng theo discover, bỏ thiếu riêng từng cặp. [Ma trận đầy đủ](../outputs/analysis/heatmaps/all38.png) sắp theo phân cụm phân cấp dựa trên 1 − V. [Mười biến nổi bật](../outputs/analysis/heatmaps/top10.png) xếp theo V với nhãn. [Bảng nguồn](../outputs/analysis/heatmaps/pairs.csv) chứa 703 cặp đặc trưng và 38 cặp với nhãn. Đối chiếu 38 giá trị với variable_index.csv. Hai hình có giới hạn thang màu riêng. Không đổi mô hình hay tập chia.
+
+#### 20/12/2026 · B6 và E6 · Biểu đồ theo câu hỏi
+
+Chạy `python -m src.analysis.stories` từ các bảng tổng hợp đã lưu. [Biểu đồ và bảng nguồn](../outputs/analysis/stories) gồm số ca so với tỷ lệ ở tuổi 18–44, tuổi theo số bệnh kèm, so sánh sức khỏe tinh thần trước và sau chuẩn hóa, tỷ lệ bỏ sót và báo nhầm. Ba hình đầu dùng train. Hình cuối chỉ đọc các số đếm đã khóa trong errors.csv, không chấm lại test. Trang Khảo sát mở bằng so sánh hai mẫu số. Kiểm tra bằng `python -m src.check_app`.

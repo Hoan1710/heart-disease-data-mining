@@ -1,0 +1,36 @@
+{
+  "command": "python -m src.analysis.heatmaps",
+  "git": "f6b64f26a411c9313003a9d88c77985b9e9a3c5c",
+  "dirty": true,
+  "code": {
+    "common.py": "b7e57ad7c0b0b92ffd7e809ab47b1507ecbb34bcccdd6846361d922ba754a35b",
+    "heatmaps.py": "6a07ccf8f4bbbdfc1965ca195e020cc4df6c0a0fd04f5922cc7cfff4ce75f341"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-20T15:51:19.109711+00:00",
+  "sets": {
+    "train": 308077
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "all38.png",
+    "pairs.csv",
+    "run.json",
+    "top10.png"
+  ],
+  "method": "Pairwise available rows, discovery bins, Cramer V, no continuity correction, average linkage on 1-V."
+}

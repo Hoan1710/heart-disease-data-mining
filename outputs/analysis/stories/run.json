@@ -1,0 +1,47 @@
+{
+  "command": "python -m src.analysis.stories",
+  "git": "f6b64f26a411c9313003a9d88c77985b9e9a3c5c",
+  "dirty": true,
+  "code": {
+    "common.py": "b7e57ad7c0b0b92ffd7e809ab47b1507ecbb34bcccdd6846361d922ba754a35b",
+    "stories.py": "8b63d2fb5b4e9d37b96aaa731d865d233792f733c4d9d02e6fbfbda42a1a10a0"
+  },
+  "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
+  "seed": 42,
+  "time": "2026-12-20T15:56:31.134472+00:00",
+  "sets": {
+    "train": 308077,
+    "test_aggregates_only": 66017
+  },
+  "python": "3.13.9",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.23.4",
+    "shap": "0.54.1",
+    "streamlit": "1.68.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "pyarrow": "22.0.0"
+  },
+  "files": [
+    "burden.csv",
+    "burden.png",
+    "counts.csv",
+    "counts.png",
+    "errors.csv",
+    "errors.png",
+    "reversal.csv",
+    "reversal.png",
+    "run.json"
+  ],
+  "inputs": {
+    "age_burden.csv": "3eb51e8e7ae66b97c7eb06adcf840df16c9116bcc054079cb1acf39cd59cf305",
+    "standardized.csv": "538c603548316fe2f6dc4a5db17a5d2995b494ce66b3d5348deaeb1bd71c3e7b",
+    "errors.csv": "b9b0fe70c6432a17698674a5e5bea140b28d1509b8d0f70ad11cf15dee14b84f"
+  },
+  "design": "Saved group counts only. No model or split changes."
+}

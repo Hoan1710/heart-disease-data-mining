@@ -99,6 +99,18 @@ def survey():
     )
     folder = OUT / "analysis"
     gallery = {
+        "Tỷ lệ cao nhất hay nhiều ca nhất?": (
+            "stories/counts",
+            "Đọc ngang từng dòng. Với 4 bệnh kèm trở lên, 169 trong 892 người báo tiền sử. Với 1 bệnh kèm, chỉ 1,31% báo tiền sử nhưng nhóm này có tới 25.662 người, nên số ca gần gấp đôi.",
+        ),
+        "Tuổi và số bệnh đi kèm": (
+            "stories/burden",
+            "Tám mục gồm đột quỵ, COPD, hen, bệnh thận, viêm khớp, rối loạn trầm cảm, đái tháo đường và ung thư da. Chỉ đếm câu trả lời Có. Tỷ lệ làm tròn giống nhau chưa đủ để khẳng định hai nhóm tương đương.",
+        ),
+        "Khi chênh lệch đổi chiều": (
+            "stories/reversal",
+            "Mỗi đường nối hai cách tính tỷ lệ của cùng một nhóm. Bên phải, cả hai nhóm được đưa về cùng cơ cấu tuổi và giới. Hai đường giao nhau cho thấy thứ tự đảo chiều, không thể suy ra diễn biến theo thời gian.",
+        ),
         "Tổng quan 38 biến": (
             "top10",
             "Cramér’s V đo liên hệ thô. Tuổi và tự đánh giá sức khỏe gần ngang nhau. Bảng chi tiết phía dưới cho phép chọn cả 38 biến.",
@@ -153,6 +165,7 @@ def survey():
     st.image(str(folder / (key + ".png")))
     st.info(note)
     sources = {
+        **{key: key for key, _ in gallery.values() if key.startswith("stories/")},
         "burden": "burden_checks",
         "health": "age_GeneralHealth",
         "agesex": "AgeCategory_Sex",
@@ -368,7 +381,7 @@ def predict():
         ]
     )
     with st.expander("Nhóm nào dễ bị bỏ sót?"):
-        st.image(str(MODEL / "recall.png"))
+        st.image(str(OUT / "analysis/stories/errors.png"))
         st.caption(
             "Ngưỡng chung nhận diện 53/292 ca dương ở nhóm 18–44. Không dùng kết quả âm để loại trừ bệnh."
         )
