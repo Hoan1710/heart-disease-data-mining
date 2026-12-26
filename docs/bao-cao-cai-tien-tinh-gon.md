@@ -12,9 +12,9 @@
 
 ## 1. Tóm tắt điều hành
 
-Trước khi đẩy nhánh `duc_anh` lên GitHub, tôi đã rà soát lại các kết quả khám phá, luật kết hợp, phân cụm, học máy và giải thích mô hình hiện có của dự án, đối chiếu với tài liệu tham khảo và kiến thức môn Khai phá dữ liệu (khung **CRISP-DM**). Từ đó, tôi xây dựng và đóng gói **4 module tinh gọn, tái lập được** trong `src/research/` (`refined_eda.py`, `refined_rules.py`, `refined_clusters.py`, `refined_eval.py`) cùng runner `src/research/refined_all.py`.
+Trước khi đẩy nhánh `duc_anh` lên GitHub, tôi đã rà soát lại các kết quả khám phá, luật kết hợp, phân cụm, học máy và giải thích mô hình hiện có của dự án, đối chiếu với tài liệu tham khảo và kiến thức môn Khai phá dữ liệu (khung **CRISP-DM**). Từ đó, tôi xây dựng và đóng gói **5 module tinh gọn, tái lập được** trong `src/research/` (`refined_eda.py`, `refined_rules.py`, `refined_clusters.py`, `refined_eval.py`, `refined_geo.py`) cùng runner `src/research/refined_all.py`.
 
-Toàn bộ pipeline chạy sạch từ đầu đến cuối trong **`180,5 giây`** (~3 phút), xuất **`13` bảng CSV**, **`6` biểu đồ PNG**, `pipeline_manifest.json` và `run.json` vào `outputs/research/refined/`. Mọi bước đều tuân thủ nguyên tắc **tối giản có chủ đích (Occam's Razor)**: giữ lại những phát hiện và phương pháp chuẩn xác, nhanh và giải thích được nhất; mạnh tay loại bỏ các thử nghiệm cồng kềnh, thừa thãi hoặc không vượt được phương pháp chuẩn giáo trình.
+Toàn bộ pipeline (4 module đầu chạy `180,5s`; bổ sung `refined_geo.py` hỗ trợ cờ `--geo-only`), xuất **`17` bảng CSV**, **`7` biểu đồ PNG**, `pipeline_manifest.json` và `run.json` vào `outputs/research/refined/`. Mọi bước đều tuân thủ nguyên tắc **tối giản có chủ đích (Occam's Razor)**: giữ lại những phát hiện và phương pháp chuẩn xác, nhanh và giải thích được nhất; mạnh tay loại bỏ các thử nghiệm cồng kềnh, thừa thãi hoặc không vượt được phương pháp chuẩn giáo trình.
 
 ---
 
@@ -143,6 +143,13 @@ Toàn bộ số liệu dưới đây được trích trực tiếp từ lần ch
 
 - **Đầu ra:** `learning_curve_logistic.csv`, `ros_leakage_logistic.csv`, `subgroup_metrics_oof.csv`, `subgroup_shap_and_young_fn.csv`, [`fig05_learning_curve_and_ros.png`](../outputs/research/refined/fig05_learning_curve_and_ros.png), [`fig06_subgroup_shap_young_fn.png`](../outputs/research/refined/fig06_subgroup_shap_young_fn.png).
 
+### 4.5. Module 05 — `refined_geo.py`: Phân cấp khái niệm địa lý (`54 bang → 5 vùng`) & Lấy mẫu cụm
+
+- **Giải mã ảo giác `#6 SHAP` của `State` (`train_60k`, 3-fold `StratifiedKFold`):** Khi hoán vị ngẫu nhiên hoàn toàn cột `State` (`E3_ShuffledState`), 54 cột dummy vẫn nhận `mean |SHAP| = 0,1116` (`#7/38`), gần sát `State` thật (`0,1165`, `#6/38`). Khi khái quát hóa theo US Census (`54 bang → 5 vùng`, Ch. 2.4–2.5), số cột OHE giảm `49` cột (`211 → 162`), `Train−CV gap` giảm `24%` (`0,0177 → 0,0134`), `OOF AP` trên `60k` tăng nhẹ (`0,3668 → 0,3681`), và trên `308k` giữ nguyên `AP = 0,3723` (`AUC 0,8498`).
+- **Chênh lệch địa lý thật sau chuẩn hóa `26 tầng Tuổi × Giới` (`308k`):** `West (8,01%) < Northeast (8,60%) < Territories (9,30%) ≈ Midwest (9,33%) < South (10,07%)`; cấp bang từ `Virgin Islands (6,25%)` đến `West Virginia (12,96%)`. Sau hiệu chỉnh đa biến lâm sàng (`M3`), `OR` của `South vs West` thu hẹp từ `1,305 → 1,158`, còn `Territories` mất ý nghĩa (`1,257 → 1,038, p = 0,462`).
+- **Kiểm định lấy mẫu cụm `Leave-One-Region-Out` (Ch. 2.6, `308k`):** Bốn vùng đất liền giữ độ bền cao (`E3`: `AUC 0,845–0,853`, `AP 0,354–0,390`), nhưng **`Territories` (`n = 6.487`, `2,1%` mẫu)** sụt mạnh `5–6` điểm `AUC` (`E2`: `AUC 0,743 / AP 0,206`; `E3`: `AUC 0,795 / AP 0,290`) — điểm mù mà chia phân tầng ngẫu nhiên che khuất.
+- **Đầu ra:** `state_rates_standardized.csv`, `region_rollup_and_or.csv`, `state_ablation_shap.csv`, `geographic_cv_comparison.csv`, [`fig07_state_hierarchy_and_geo_cv.png`](../outputs/research/refined/fig07_state_hierarchy_and_geo_cv.png).
+
 ---
 
 ## 5. Tại sao các cải tiến này hiệu quả và nên áp dụng cho dự án?
@@ -158,13 +165,14 @@ Toàn bộ số liệu dưới đây được trích trực tiếp từ lần ch
 
 ## 6. Trạng thái bàn giao trên Git & hướng dẫn tái tạo
 
-### Đã push lên nhánh `duc_anh` (`ace127e`, tổng `26` tệp mới, không gồm `.md`)
-- **Mã nguồn (5 tệp):** `src/research/refined_all.py`, `src/research/refined_eda.py`, `src/research/refined_rules.py`, `src/research/refined_clusters.py`, `src/research/refined_eval.py`.
-- **Kết quả (21 tệp trong `outputs/research/refined/`):** `13` bảng CSV, `6` biểu đồ PNG, `pipeline_manifest.json`, `run.json`.
-
-### Đang giữ cục bộ (chưa push lên `duc_anh`)
-- Toàn bộ kho R&D cá nhân trong `duc_anh_git_ignore/`.
-- Các tệp `.md` đã cập nhật cục bộ (`README.md`, `docs/ke-hoach-du-an.md`, `reports/report.md`, 8 tệp trong `reports/sections/`) cùng `reports/findings.csv` và `reports/report.pdf` (43 trang, dựng lại từ `outputs/research/refined/`).
+### Trạng thái bàn giao trên nhánh `duc_anh`
+- **Đã push ở `ace127e` (26 tệp mới, không gồm `.md`):** `src/research/refined_{all,eda,rules,clusters,eval}.py` và `outputs/research/refined/` (`13` CSV, `6` PNG, `pipeline_manifest.json`, `run.json`).
+- **Đã push ở `4e5b9f3`:** `docs/bao-cao-cai-tien-tinh-gon.md`.
+- **Cập nhật đợt `1.2.3` (chuẩn bị push sau khi chạy `--geo-only` và `src.publish`):**
+  - Mã mới & cập nhật: `src/research/refined_geo.py`, `src/research/refined_all.py`.
+  - Đầu ra mới (`outputs/research/refined/`): `state_rates_standardized.csv`, `region_rollup_and_or.csv`, `state_ablation_shap.csv`, `geographic_cv_comparison.csv`, `fig07_state_hierarchy_and_geo_cv.png` (tổng `17` CSV, `7` PNG), cập nhật `pipeline_manifest.json` & `run.json`.
+  - Báo cáo cục bộ: `README.md`, `docs/ke-hoach-du-an.md` (`1.2.2–1.2.3`), `docs/bao-cao-cai-tien-tinh-gon.md`, các mục trong `reports/sections/`, `reports/findings.csv` (`F9–F13`), `reports/report.md` và `reports/report.pdf`.
+- **Không push:** `duc_anh_git_ignore/` và `temp/`.
 
 ### Lệnh tái tạo (từ thư mục gốc repo, Windows PowerShell)
 

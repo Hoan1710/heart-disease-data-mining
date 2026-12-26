@@ -1,27 +1,29 @@
-"""Runner chính tích hợp 4 module tinh gọn (CRISP-DM, chỉ dùng train) vào src/research/.
+"""Runner chính tích hợp 5 module tinh gọn (CRISP-DM, chỉ dùng train) vào src/research/.
 
-Xuất 13 bảng CSV, 6 biểu đồ PNG, pipeline_manifest.json và run.json vào outputs/research/refined/.
+Xuất 17 bảng CSV, 7 biểu đồ PNG, pipeline_manifest.json và run.json vào outputs/research/refined/.
 Không đọc validation/test. Không ghi đè bất kỳ đầu ra cũ nào của các đợt 1.0–1.2.
 
 Chạy từ thư mục gốc repo (Windows PowerShell):
     $env:PYTHONPATH="."; $env:OMP_NUM_THREADS="1"; $env:OPENBLAS_NUM_THREADS="1"; $env:MKL_NUM_THREADS="1"
     .venv\\Scripts\\python.exe -m src.research.refined_all
+Hoặc chỉ chạy bổ sung module địa lý (refined_geo) và cập nhật manifest/run.json:
+    .venv\\Scripts\\python.exe -m src.research.refined_all --geo-only
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import platform
 import subprocess
 from datetime import datetime, timezone
 from importlib.metadata import PackageNotFoundError, version
-from pathlib import Path
 from time import perf_counter
 
 from threadpoolctl import threadpool_limits
 
 from src.common import CONTRACT, OUT, ROOT, digest, save_json
-from src.research import refined_clusters, refined_eda, refined_eval, refined_rules
+from src.research import refined_clusters, refined_eda, refined_eval, refined_geo, refined_rules
 
 OUT_DIR = OUT / "research" / "refined"
 
@@ -39,6 +41,10 @@ EXPECTED_CSVS = [
     "ros_leakage_logistic.csv",
     "subgroup_metrics_oof.csv",
     "subgroup_shap_and_young_fn.csv",
+    "state_rates_standardized.csv",
+    "region_rollup_and_or.csv",
+    "state_ablation_shap.csv",
+    "geographic_cv_comparison.csv",
 ]
 
 EXPECTED_PNGS = [
@@ -48,6 +54,7 @@ EXPECTED_PNGS = [
     "fig04_outlier_diagnostics.png",
     "fig05_learning_curve_and_ros.png",
     "fig06_subgroup_shap_young_fn.png",
+    "fig07_state_hierarchy_and_geo_cv.png",
 ]
 
 
@@ -71,6 +78,7 @@ def _write_run_json(total_sec: float) -> None:
         ("refined_rules.py", ROOT / "src" / "research" / "refined_rules.py"),
         ("refined_clusters.py", ROOT / "src" / "research" / "refined_clusters.py"),
         ("refined_eval.py", ROOT / "src" / "research" / "refined_eval.py"),
+        ("refined_geo.py", ROOT / "src" / "research" / "refined_geo.py"),
     ]
     data = {
         "command": "python -m src.research.refined_all",
@@ -97,26 +105,41 @@ def _write_run_json(total_sec: float) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--geo-only", action="store_true", help="Chỉ chạy refined_geo và cập nhật manifest/run.json")
+    args = parser.parse_args()
+
     t0 = perf_counter()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    step_reports = []
+    manifest_path = OUT_DIR / "pipeline_manifest.json"
 
-    with threadpool_limits(limits=1):
-        for name, mod in [
-            ("refined_eda", refined_eda),
-            ("refined_rules", refined_rules),
-            ("refined_clusters", refined_clusters),
-            ("refined_eval", refined_eval),
-        ]:
-            print(f"\n=== Running {name} ===", flush=True)
-            step_reports.append(mod.run())
+    if args.geo_only:
+        assert manifest_path.is_file(), "Cần chạy toàn trình trước khi dùng --geo-only!"
+        prev = json.loads(manifest_path.read_text(encoding="utf-8"))
+        step_reports = [s for s in prev.get("steps", []) if s.get("module") != "refined_geo"]
+        with threadpool_limits(limits=1):
+            print("\n=== Running refined_geo (--geo-only) ===", flush=True)
+            step_reports.append(refined_geo.run())
+        total_sec = round(sum(float(s.get("elapsed_seconds", 0.0)) for s in step_reports), 2)
+    else:
+        step_reports = []
+        with threadpool_limits(limits=1):
+            for name, mod in [
+                ("refined_eda", refined_eda),
+                ("refined_rules", refined_rules),
+                ("refined_clusters", refined_clusters),
+                ("refined_eval", refined_eval),
+                ("refined_geo", refined_geo),
+            ]:
+                print(f"\n=== Running {name} ===", flush=True)
+                step_reports.append(mod.run())
+        total_sec = round(perf_counter() - t0, 2)
 
     missing_csv = [f for f in EXPECTED_CSVS if not (OUT_DIR / f).is_file()]
     missing_png = [f for f in EXPECTED_PNGS if not (OUT_DIR / f).is_file()]
     assert not missing_csv, f"Thiếu file CSV: {missing_csv}"
     assert not missing_png, f"Thiếu file PNG: {missing_png}"
 
-    total_sec = round(perf_counter() - t0, 2)
     manifest = {
         "pipeline": "src.research.refined_all (CRISP-DM, train-only)",
         "total_elapsed_seconds": total_sec,
@@ -135,7 +158,7 @@ def main() -> None:
         "verified_csvs": EXPECTED_CSVS,
         "verified_pngs": EXPECTED_PNGS,
     }
-    (OUT_DIR / "pipeline_manifest.json").write_text(
+    manifest_path.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     _write_run_json(total_sec)

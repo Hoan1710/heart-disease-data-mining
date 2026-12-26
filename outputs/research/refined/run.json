@@ -1,19 +1,20 @@
 {
   "command": "python -m src.research.refined_all",
-  "git": "f6b64f26a411c9313003a9d88c77985b9e9a3c5c",
+  "git": "4e5b9f332d5e1542230efe16e544340fac46e1a6",
   "dirty": true,
   "code": {
     "common.py": "293da7da29b614282d1973cdcee880b3e49ff6397684b72c39e02b62b9cf190b",
-    "refined_all.py": "71a4b7ddb69b319199f30e8c1774d4083be9cfd2b9e53e140094cea6fceb25bf",
+    "refined_all.py": "988e54cf623da57a007cf9d604d525dc7c6fd7f11efa95048575b30c5a3379b3",
     "refined_eda.py": "372f0d8b1f8f259bbfe5d83570215a24fc09b52f883efef8bf78b6ad60ee7b71",
     "refined_rules.py": "9436cfa8bba4cf435d68f63dbafe46544bea07092eea7f9f9151851dff922d0b",
     "refined_clusters.py": "8e05c88716201dda325d501b21220698c826a2de8071b6c2e6c1983ba7b11576",
-    "refined_eval.py": "46cdb71ddca4107aa4b5c02c8c1f1756637f7e5349d75d3ecbd6e5ed0d64663f"
+    "refined_eval.py": "46cdb71ddca4107aa4b5c02c8c1f1756637f7e5349d75d3ecbd6e5ed0d64663f",
+    "refined_geo.py": "71780f57d821210592f58d15c15304fc6a0053a8497f903d7a9bdcae4367a633"
   },
   "source": "9c5be2d641c60b63d395cb374581e4a691dbfe3cf0258dc437535b79e7a30a79",
   "seed": 42,
-  "time": "2026-12-22T12:47:38.298547+00:00",
-  "elapsed_seconds": 180.46,
+  "time": "2026-12-26T10:42:52.632493+00:00",
+  "elapsed_seconds": 456.68,
   "sets": {
     "train": 308077,
     "train_60k": 60000,
@@ -28,10 +29,10 @@
     "scikit-learn": "1.10.0",
     "mlxtend": "0.25.0",
     "shap": "0.54.1",
-    "streamlit": "not-installed",
+    "streamlit": "1.68.0",
     "joblib": "1.6.0",
     "matplotlib": "3.11.2",
-    "pyarrow": "27.0.0",
+    "pyarrow": "26.0.1",
     "reportlab": "5.1.3",
     "pypdf": "7.4.2",
     "pillow": "13.0.0"
@@ -50,11 +51,17 @@
     "fig04_outlier_diagnostics.png",
     "fig05_learning_curve_and_ros.png",
     "fig06_subgroup_shap_young_fn.png",
+    "fig07_state_hierarchy_and_geo_cv.png",
+    "geographic_cv_comparison.csv",
     "learning_curve_logistic.csv",
     "missing_median_audit.csv",
     "pipeline_manifest.json",
+    "region_rollup_and_or.csv",
     "ros_leakage_logistic.csv",
     "rules_c3_ch44.csv",
+    "run.json",
+    "state_ablation_shap.csv",
+    "state_rates_standardized.csv",
     "subgroup_metrics_oof.csv",
     "subgroup_shap_and_young_fn.csv"
   ]
